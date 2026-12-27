@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Method | Recast</title>
+  <meta name="description" content="From 3,029 annual reports to 50 wrong growth rates: every step, count, definition and known limit.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BD revenue grew 4.2% in fiscal 2024. Mixing filings gives −13.2%.">
+  <meta property="og:description" content="A data quality study of 503 large companies: where re-reported years break growth rates, and how to catch it.">
+  <meta property="og:url" content="https://fionamaruijie.github.io/recast/">
+  <meta property="og:image" content="https://fionamaruijie.github.io/recast/link-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-method">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.2 3.8 3.8 12.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9.5M8.8 4.2 12.6 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 16 16"><path d="m3.2 8.6 3.1 3.1 6.5-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><path d="M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2.8 14c.4-2.6 2.4-4 5.2-4s4.8 1.4 5.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <p class="draft">Portfolio demo · <a href="./cases.html#review">Human review</a> · 0 of 10 cases signed</p>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="./index.html" aria-label="Recast, home" translate="no"><span class="ink-a">Re</span><span class="ink-b">cast</span></a>
+      <span class="tag">A data quality study of SEC filings</span>
+      <nav aria-label="Main">
+        <a href="./index.html">Findings</a>
+        <a href="./companies.html">Companies</a>
+        <a href="./cases.html">Cases</a>
+        <a href="./ai.html">AI review</a>
+        <a href="./method.html" aria-current="page">Method</a>
+        <a href="./note.html">Report</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><div class="wrap page-head">
+  <h1>From 3,029 annual reports to 50 wrong growth rates</h1>
+  <p class="prose">The revenue figures come from the SEC's public company data, loaded into SQLite and compared with SQL. Figures quoted from notes are found on the SEC page by row and column.</p>
+</div>
+
+<section class="wrap part">
+  <h2>What is counted at each step</h2>
+  <ol class="funnel">
+    <li><b translate="no">503</b><div><h3>Companies</h3><p>The 500 largest U.S.-listed companies by the public float they report, plus FactSet, JLL and Clearwater Analytics, added by choice. None of those three has an error of a point or more.</p></div></li>
+    <li><b translate="no">3,029</b><div><h3>Annual reports since June 2020</h3><p>A year is a period of 350 to 380 days. The "fiscal year" label in the data is not used.</p></div></li>
+    <li><b translate="no">2,216</b><div><h3>Reports that prove their own revenue line</h3><p>Costs plus profit has to equal one of the tagged revenue amounts. Where it does not, the report is set aside.</p></div></li>
+    <li><b translate="no">2,549</b><div><h3>Growth rates to compare</h3><p>Two years printed side by side in at least one report, at 383 companies.</p></div></li>
+    <li><b translate="no">98</b><div><h3>Stopped by the rule</h3><p>A newer report changed this year and does not print the year before.</p></div></li>
+    <li><b translate="no">75</b><div><h3>Held</h3><p>No annual report prints the rate, to half a basis point. The other 23 moved by a rounding amount and are released.</p></div></li>
+    <li><b translate="no">50</b><div><h3>Off by a full point or more</h3><p>At 47 companies. For 44 of the 50 the newer report shows discontinued operations for that year. One of those, Citigroup, reported more revenue than before, so a sale is not the reason. That leaves 43 with a business that left and 7 with a change in accounting or presentation, or a correction.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap part" id="rule">
+  <h2>When to hold a growth rate</h2>
+  <p class="prose">The rule flagged 98 rates. Of these, 23 matched within rounding tolerance. The remaining 75 include 50 large gaps and 25 smaller ones. The website, quiz, command line and download all use the same decision table. <code>revision</code> holds the latest value of each year and the report it came from. <code>seen</code> is the newest report that prints both years.</p>
+  <h3>Review worksheet</h3>
+  <p class="prose"><a href="./review_queue.csv" download>Download the worksheet</a> for filing links, changes by line and questions to check. Dollar changes compare the later figure with the earlier one. Blank differences mean missing or conflicting facts. Notes are manually sourced leads. A historical summary never releases the mixed value.</p>
+  <h3 id="historical-display">When a historical summary is available</h3>
+  <p class="prose">For 7 of the 75 held rates, a reader can still use a historical summary rounded to one decimal place. Both amounts come from the same annual report. The mixed value stays on hold.</p>
+  <details><summary>How a historical summary qualifies</summary><p class="prose">We check two overlapping years for compatible precision or matching changes in revenue and transaction fees. For processing fees reclassified against revenue, we require both revised years in one schedule, equal expense offsets and unchanged earnings including discontinued operations across four years. The earlier and revised pairs must round to the same rate. Schedules, filing precision and fee details were transcribed manually. These checks alone cannot establish why a figure changed.</p></details>
+  <ul><li><a href="./companies.html#ADSK">ADSK</a> · 2021-01-31 · <strong>15.8%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/769397/000076939722000019/adsk-20220131.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/adsk-20230131.htm">Later filing</a> · Corrected from 15.7% for this summary only. <a href="https://www.sec.gov/Archives/edgar/data/769397/000076939721000014/adsk-20210131.htm">Second matching report</a></li><li><a href="./companies.html#CVNA">CVNA</a> · 2019-12-31 · <strong>101.5%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/1690820/000169082021000069/cvna-20201231.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1690820/000169082022000080/cvna-20211231.htm">Later filing</a></li><li><a href="./companies.html#NOW">NOW</a> · 2019-12-31 · <strong>32.6%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371521000061/now-20201231.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1373715/000137371522000024/now-20211231.htm">Later filing</a></li><li><a href="./companies.html#OKTA">OKTA</a> · 2021-01-31 · <strong>42.5%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/1660134/000166013422000010/okta-20220131.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1660134/000166013423000013/okta-20230131.htm">Later filing</a></li><li><a href="./companies.html#PANW">PANW</a> · 2024-07-31 · <strong>16.5%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm">Later filing</a></li><li><a href="./companies.html#C">C</a> · 2023-12-31 · <strong>4.1%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/831001/000083100126000011/c-20251231.htm">Source 10-K</a> · Selected financial data, note 1 (78,066 / 74,982 in $ millions) · <a href="https://www.sec.gov/Archives/edgar/data/831001/000083100125000067/c-20241231.htm">Earlier schedule</a></li><li><a href="./companies.html#NDAQ">NDAQ</a> · 2019-12-31 · <strong>-0.4%</strong> · <a href="https://www.sec.gov/Archives/edgar/data/1120193/000112019321000011/ndaq-20201231.htm">Source 10-K</a> · <a href="https://www.sec.gov/Archives/edgar/data/1120193/000112019322000007/ndaq-20211231.htm">Later filing</a> · <a href="https://www.sec.gov/Archives/edgar/data/1120193/000112019320000004/ndaq1231201910-k.htm">Earlier report confirming both figures</a></li></ul>
+  <pre tabindex="0" translate="no"><code>CREATE VIEW hold_rule AS
+SELECT g.eid, g.start, g.&#34;end&#34;, g.gap_bps, g.never_reported
+FROM growth AS g
+JOIN revision AS cur ON cur.eid = g.eid AND cur.start = g.start       AND cur.&#34;end&#34; = g.&#34;end&#34;
+JOIN revision AS pri ON pri.eid = g.eid AND pri.start = g.prior_start AND pri.&#34;end&#34; = g.prior_end
+JOIN v AS seen ON seen.eid = g.eid AND seen.accn = g.same_filing_accn AND seen.start = g.start AND seen.&#34;end&#34; = g.&#34;end&#34;
+WHERE cur.last_filed &gt; pri.last_filed AND cur.last_val &lt;&gt; seen.val;
+
+CREATE TABLE decision AS
+SELECT g.eid, g.start, g.&#34;end&#34;,
+       CASE WHEN g.never_reported THEN &#39;HOLD&#39; WHEN h.eid IS NOT NULL THEN &#39;RELEASE&#39; ELSE &#39;PUBLISH&#39; END AS verdict
+FROM growth AS g
+LEFT JOIN hold_rule AS h ON h.eid = g.eid AND h.start = g.start AND h.&#34;end&#34; = g.&#34;end&#34;;</code></pre>
+  <p class="source">HOLD: no annual report prints the rate. RELEASE: the rule fired and the rate still equals a printed one. PUBLISH: the rule did not fire. The rule needs the old value, so a table that overwrites history cannot run it.</p>
+</section>
+
+<section class="wrap part cols2 text">
+  <div>
+    <h2>The two growth rates</h2>
+    <p><b>In one report.</b> Take the newest annual report that prints both years and divide its two numbers. Both sit on one page, under one set of accounting rules. That is good evidence that they are comparable. It is not proof, because some new rules are adopted without changing earlier years.</p>
+    <p><b>From the latest figures.</b> Keep the most recently filed revenue for each year, then divide. A table that overwrites history gives this one, and so does the SEC's frames service, which returns the last fact filed for each company and period.</p>
+  </div>
+  <div>
+    <h2>What the SEC's own feed returned</h2>
+    <p>The 50 wrong rates were looked up on the live service one by one on Dec 26, 2026. It returned both figures behind 44 of them. For 4 it held a newer figure for the year before, from an 8-K. For 2, Danaher and Western Digital, it had no figure for one of the two years.</p>
+    <p class="links-row"><a class="go" href="./sec_feed_check.csv" download>Each answer it gave</a><a class="out " href="https://www.sec.gov/search-filings/edgar-application-programming-interfaces" rel="noopener noreferrer" target="_blank">The SEC on this service<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+  </div>
+  <div>
+    <h2>Quarterly warning · original test</h2>
+    <p>Three quarters should add up to the nine months printed beside them. In 2,059 checks, 1,908 add up to the dollar and 36 are off by more than $2 million and 0.05%. For 31 of those the next annual report could be checked, and all 31 broke a growth rate, about 110 days later. 19 of the 50 large gaps came without a warning. A change first reported at year-end can escape this check.</p><p>Checking replacement revenue tags raised coverage from 31 to 32 of 50 in a historical replay. <a href="./index.html#early">See the evidence and unresolved alerts</a>.</p>
+    <p>The check runs on the first 10-Q to print the nine months, with each quarter at its latest value on that day.</p>
+  </div>
+  <div>
+    <h2>What was already known</h2>
+    <p>S&amp;P sells a point-in-time history of Compustat that keeps every change to a figure and its date. What this adds is a count, a rule that fits in one query, a warning that comes before the annual report, and the SEC page behind every figure, all from public data.</p>
+    <p><a class="out " href="https://www.marketplace.spglobal.com/en/datasets/compustat-financials-(8)" rel="noopener noreferrer" target="_blank">S&amp;P on Compustat<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></p>
+  </div>
+</section>
+
+<section class="wrap part" id="left-out">
+  <h2>What the proof step misses</h2>
+  <p class="prose">813 reports could not prove their revenue line, and lenders are left out more often than others. So the question was asked again without any proof: one tag per company, the same tag in both years.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="plain " translate="no">
+  <thead><tr><th scope="col" class="n"></th><th scope="col" class="n">Companies</th><th scope="col" class="n">Growth rates</th><th scope="col">Off by a point or more</th><th scope="col" class="n">Share</th><th scope="col" class="n">Sign changes</th></tr></thead>
+  <tbody><tr><th scope="row">Companies in the main count</th><td class="n">383</td><td class="n">2,641</td><td class="n">55</td><td class="n">14.4%</td><td class="n">30</td></tr><tr><th scope="row">Companies left out of it</th><td class="n">114</td><td class="n">782</td><td class="n">13</td><td class="n">11.4%</td><td class="n">3</td></tr></tbody>
+</table></div>
+
+  <p class="source">118 companies are outside the main count. 114 of them have two comparable years under a single tag and are in the second row.</p>
+</section>
+<section class="wrap part cols2">
+  <div class="text">
+    <h2>7 companies the main count leaves out</h2>
+    <p>The proof step had set aside the report that shows the change. Their figures were found on the SEC pages too, in the same strict way. So 47 is a minimum.</p>
+    <p>The looser test also raises 1 false alarm, Iron Mountain. Its tag held part of revenue in one report and all of it in the next.</p>
+  </div>
+  <div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Companies the main count leaves out"><table class="plain" translate="no"><thead><tr><th scope="col">Company</th><th scope="col">Year ended</th><th scope="col">In one report</th><th scope="col">Latest figures</th></tr></thead>
+    <tbody><tr><th scope="row"><a href="./companies.html#AFL">Aflac</a></th><td>Dec 2021</td><td>−0.2%</td><td>−2.7%</td></tr><tr><th scope="row"><a href="./companies.html#BALL">Ball</a></th><td>Dec 2022</td><td>+11.1%</td><td>−3.2%</td></tr><tr><th scope="row"><a href="./companies.html#CSL">Carlisle</a></th><td>Dec 2019</td><td>+7.4%</td><td>+0.1%</td></tr><tr><th scope="row"><a href="./companies.html#CSL">Carlisle</a></th><td>Dec 2021</td><td>+21.2%</td><td>−3.4%</td></tr><tr><th scope="row"><a href="./companies.html#DUK">Duke Energy</a></th><td>Dec 2020</td><td>−4.8%</td><td>−6.8%</td></tr><tr><th scope="row"><a href="./companies.html#EXC">Exelon</a></th><td>Dec 2020</td><td>−4.1%</td><td>−51.6%</td></tr><tr><th scope="row"><a href="./companies.html#HON">Honeywell</a></th><td>Dec 2023</td><td>+3.4%</td><td>−6.9%</td></tr><tr><th scope="row"><a href="./companies.html#MKL">Markel</a></th><td>Dec 2023</td><td>+35.4%</td><td>+22.3%</td></tr></tbody></table></div>
+  </div>
+</section>
+
+<section class="wrap part cols2">
+  <div>
+    <h2>Why reports were set aside</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Why reports were set aside"><table class="plain"><thead><tr><th scope="col">Reports</th><th scope="col">Share</th><th scope="col" class="words">What happened</th></tr></thead>
+    <tbody><tr><td translate="no">2,216</td><td translate="no">73.2%</td><td class="words">The parts add up to one revenue line. Used.</td></tr><tr><td translate="no">472</td><td translate="no">15.6%</td><td class="words">Not enough parts were tagged to test. Left out.</td></tr><tr><td translate="no">295</td><td translate="no">9.7%</td><td class="words">The parts were tagged but add up to something else. Left out.</td></tr><tr><td translate="no">43</td><td translate="no">1.4%</td><td class="words">No standard revenue tag. Left out.</td></tr><tr><td translate="no">3</td><td translate="no">0.1%</td><td class="words">Two different totals both add up. Left out.</td></tr></tbody></table></div>
+  </div>
+  <div class="text">
+    <h2>Who was set aside more</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Table"><table class="plain " translate="no">
+  <thead><tr><th scope="col" class="n"></th><th scope="col" class="n">Reports used</th><th scope="col" class="n">Share</th></tr></thead>
+  <tbody><tr><th scope="row">Banks and lenders</th><td class="n">90 of 148</td><td class="n">61%</td></tr><tr><th scope="row">Everyone else</th><td>2,126 of 2,881</td><td class="n">74%</td></tr></tbody>
+</table></div>
+
+    <p>2,178 reports add up to the dollar and 22 to within $1 million. The other 16 pass on a wider limit, the larger of $2 million and 0.05% of revenue.</p>
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>Limits</h2>
+  <ul class="limits">
+    <li>Annual revenue only. Nothing here was tested on profit, balance sheet or per-share figures.</li>
+    <li>The 500 ranked companies are today's large ones, so firms bought or delisted since 2020 are missing. Clearwater Analytics is the exception. It was added by hand and filed to end its registration in July 2026.</li>
+    <li>The data starts with reports from June 2020. For fiscal 2019 and earlier, the first figure shown may already be a re-reported one.</li>
+    <li>Figures that first appear in a press release or an untagged 8-K exhibit are not visible. BD published its new 2024 total that way in April 2026, seven months before the tagged report.</li>
+    <li>Public float is reported once a year by the company itself. 12 of 803 candidates had a units error, found because the float was more than 40 times total assets.</li>
+    <li>The first lead on each error comes from a tag in the newer report. It says where to look. It does not establish the cause.</li>
+    <li>An 8-K from May 2023 does print Equitable's new 2021 figure beside its old 2020 one. That year is still counted, because no annual report prints the two together.</li>
+    <li>GE and ICE could not be proven by arithmetic. Their revenue lines were matched to the statement page by row, column, unit and sign. Both are shown and neither is counted.</li>
+  </ul>
+</section>
+
+<section class="wrap part">
+  <h2>Details</h2>
+  <details><summary>The 11 sums that can prove a revenue line</summary><ol class="sums"><li>costs and expenses + operating income = revenue</li><li>gross profit + cost of revenue = revenue</li><li>gross profit + cost of goods sold = revenue</li><li>cost of revenue + operating expenses + operating income = revenue</li><li>cost of goods sold + operating expenses + operating income = revenue</li><li>cost of revenue + selling general and administrative + operating income = revenue</li><li>cost of goods sold + selling general and administrative + operating income = revenue</li><li>operating expenses + operating income = revenue</li><li>benefits losses and expenses + pretax income = revenue</li><li>costs and expenses + pretax income = revenue</li><li>net interest income + noninterest income = revenue</li></ol></details>
+  <details><summary>How much the half-basis-point cutoff matters</summary>
+    <p>A wider or tighter cutoff changes how many small errors are listed. The large ones stay the same.</p>
+    <div class="scroll" tabindex="0" role="region" aria-label="Cutoff, basis points"><table class="plain narrow" translate="no">
+  <thead><tr><th scope="col">Cutoff, basis points</th><th scope="col" class="n">Held</th><th scope="col">Off by a point or more</th></tr></thead>
+  <tbody><tr><th scope="row">0.1</th><td class="n">90</td><td class="n">50</td></tr><tr><th scope="row">0.5</th><td class="n">75</td><td class="n">50</td></tr><tr><th scope="row">1</th><td class="n">72</td><td class="n">50</td></tr><tr><th scope="row">5</th><td class="n">66</td><td class="n">50</td></tr><tr><th scope="row">10</th><td class="n">63</td><td class="n">50</td></tr></tbody>
+</table></div>
+
+  </details>
+  <details><summary>What was read back from the SEC</summary><p>264 figures on 155 pages: the 150 behind the 50 errors, the ones quoted in the cases, and the quarters behind the four warnings. Each has to sit in the right row and the right column, in the right unit, with the right sign. <a href="./source_check.csv" download>The list</a> gives all of that for each figure.</p></details>
+</section>
+</main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Independent research on public SEC EDGAR filings through Dec 25, 2026. Not affiliated with the SEC or any company shown. Not investment advice.</p>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

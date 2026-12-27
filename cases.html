@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Ten worked cases | Recast</title>
+  <meta name="description" content="Six companies that changed a year they had already reported, and four places where the data itself misleads. Each case ties to the note it came from.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BD revenue grew 4.2% in fiscal 2024. Mixing filings gives −13.2%.">
+  <meta property="og:description" content="A data quality study of 503 large companies: where re-reported years break growth rates, and how to catch it.">
+  <meta property="og:url" content="https://fionamaruijie.github.io/recast/">
+  <meta property="og:image" content="https://fionamaruijie.github.io/recast/link-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-cases">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.2 3.8 3.8 12.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9.5M8.8 4.2 12.6 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 16 16"><path d="m3.2 8.6 3.1 3.1 6.5-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><path d="M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2.8 14c.4-2.6 2.4-4 5.2-4s4.8 1.4 5.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <p class="draft">Portfolio demo · <a href="./cases.html#review">Human review</a> · 0 of 10 cases signed</p>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="./index.html" aria-label="Recast, home" translate="no"><span class="ink-a">Re</span><span class="ink-b">cast</span></a>
+      <span class="tag">A data quality study of SEC filings</span>
+      <nav aria-label="Main">
+        <a href="./index.html">Findings</a>
+        <a href="./companies.html">Companies</a>
+        <a href="./cases.html" aria-current="page">Cases</a>
+        <a href="./ai.html">AI review</a>
+        <a href="./method.html">Method</a>
+        <a href="./note.html">Report</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><div class="wrap page-head">
+  <h1>Ten worked cases</h1>
+  <p class="prose">Six companies changed a year they had already reported. In each one the change is traced to a note and tied back to the income statement. Two of them do not tie yet. The last four are places where the data itself misleads.</p>
+</div>
+<section class="wrap part">
+  <div id="review">
+    <h2>How human review works</h2>
+    <p class="prose">The code checks each figure against its row, column, unit and sign. A reviewer then reads the original filing and enters the figures independently before seeing the recorded amounts. A signature applies only to that version of the evidence.</p>
+    <p class="source">This demo shows the review status. Signatures are recorded offline. A reviewer can confirm the figures and still leave a difference unresolved.</p>
+    <p class="acts"><a class="go" href="./bdx.html#review">Walk through BD</a><a class="go" href="./ge.html#review">Explore an unresolved difference</a></p>
+  </div>
+  <br>
+  <h2>Why the year changed</h2>
+  <p class="case-head" aria-hidden="true"><span></span><span>Printed</span><span>Latest figures</span><span>Does the change tie to the note?</span></p>
+  <ul class="case-list">
+    <li><a href="./bdx.html">
+      <span><b>Spun off Biosciences and Diagnostic Solutions</b><small>Becton Dickinson, fiscal 2024</small></span>
+      <span class="rate ink-a" translate="no">+4.16%</span>
+      <span class="rate"><span class="mixed" data-t="−13.17%" translate="no">−13.17%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state">Ties to the dollar</span>
+    </a></li>
+    <li><a href="./bax.html">
+      <span><b>Sold BioPharma Solutions, then Kidney Care</b><small>Baxter, 2022</small></span>
+      <span class="rate ink-a" translate="no">+19.43%</span>
+      <span class="rate"><span class="mixed" data-t="−17.20%" translate="no">−17.20%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state">Ties to the dollar</span>
+    </a></li>
+    <li><a href="./jnj.html">
+      <span><b>Separated Kenvue, its consumer health business</b><small>Johnson &amp; Johnson, fiscal 2021</small></span>
+      <span class="rate ink-a" translate="no">+13.55%</span>
+      <span class="rate"><span class="mixed" data-t="−4.65%" translate="no">−4.65%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state">Ties to the dollar</span>
+    </a></li>
+    <li><a href="./bac.html">
+      <span><b>Changed its accounting for tax-credit investments</b><small>Bank of America, 2023</small></span>
+      <span class="rate ink-a" translate="no">+3.82%</span>
+      <span class="rate"><span class="mixed" data-t="+8.23%" translate="no">+8.23%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state">Traced to one line</span>
+    </a></li>
+    <li><a href="./gpn.html">
+      <span><b>Moved Issuer Solutions to discontinued operations</b><small>Global Payments, 2023</small></span>
+      <span class="rate ink-a" translate="no">+7.56%</span>
+      <span class="rate"><span class="mixed" data-t="−17.78%" translate="no">−17.78%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state todo">$38.5 million located, not confirmed</span>
+    </a></li>
+    <li><a href="./ge.html">
+      <span><b>Separated GE HealthCare, then GE Vernova</b><small>GE, 2022</small></span>
+      <span class="rate ink-a" translate="no">+2.89%</span>
+      <span class="rate"><span class="mixed" data-t="−48.40%" translate="no">−48.40%</span><span class="sr"> (mixes two versions of the company)</span></span>
+      <span class="state todo">$26 million unexplained</span>
+    </a></li>
+  </ul>
+</section>
+<section class="wrap part">
+  <h2>Where the data misleads</h2>
+  <ul class="case-list"><li class="traps">
+<a href="./scope.html"><span><b>The same tag means different things</b><small>BlackRock, MetLife and ICE</small></span></a><a href="./ntap.html"><span><b>Two start dates for the same year</b><small>NetApp, fiscal 2021</small></span></a><a href="./adm.html"><span><b>An amended 10-K with the same revenue</b><small>ADM, 2023</small></span></a><a href="./edge.html"><span><b>Periods labeled FY that are not a year</b><small>Ferguson and Prologis</small></span></a>  </li></ul>
+</section>
+</main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Independent research on public SEC EDGAR filings through Dec 25, 2026. Not affiliated with the SEC or any company shown. Not investment advice.</p>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

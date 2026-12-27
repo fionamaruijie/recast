@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>BlackRock, MetLife and ICE: which line is total revenue | Recast</title>
+  <meta name="description" content="BlackRock puts $12,794 million earned from related parties under the tag Revenues and its total, $20,407 million, under another. MetLife does the opposite. A script that always reads the same tag is wrong for one of them.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BD revenue grew 4.2% in fiscal 2024. Mixing filings gives −13.2%.">
+  <meta property="og:description" content="A data quality study of 503 large companies: where re-reported years break growth rates, and how to catch it.">
+  <meta property="og:url" content="https://fionamaruijie.github.io/recast/">
+  <meta property="og:image" content="https://fionamaruijie.github.io/recast/link-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body class="page-cases">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.2 3.8 3.8 12.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9.5M8.8 4.2 12.6 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 16 16"><path d="m3.2 8.6 3.1 3.1 6.5-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><path d="M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2.8 14c.4-2.6 2.4-4 5.2-4s4.8 1.4 5.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <p class="draft">Portfolio demo · <a href="./cases.html#review">Human review</a> · 0 of 10 cases signed</p>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="./index.html" aria-label="Recast, home" translate="no"><span class="ink-a">Re</span><span class="ink-b">cast</span></a>
+      <span class="tag">A data quality study of SEC filings</span>
+      <nav aria-label="Main">
+        <a href="./index.html">Findings</a>
+        <a href="./companies.html">Companies</a>
+        <a href="./cases.html" aria-current="page">Cases</a>
+        <a href="./ai.html">AI review</a>
+        <a href="./method.html">Method</a>
+        <a href="./note.html">Report</a>
+      </nav>
+    </div>
+  </header>
+  <main id="main"><article class="case">
+  <div class="wrap page-head">
+    <p class="crumb"><a href="./cases.html">All cases</a></p>
+    <h1>BlackRock, MetLife and ICE: which line is total revenue</h1>
+    <p class="prose">BlackRock puts $12,794 million earned from related parties under the tag Revenues and its total, $20,407 million, under another. MetLife does the opposite. A script that always reads the same tag is wrong for one of them.</p>
+  </div>
+
+
+  <section class="wrap cols2">
+    <div>
+      <h2>What the report says</h2>
+      <figure class="quote" translate="no">
+<div class="scroll" tabindex="0" role="region" aria-label="BlackRock, in millions"><table class="plain " translate="no">
+  <thead><tr><th scope="col">BlackRock, in millions</th><th scope="col" class="n">Dec. 31, 2024</th><th scope="col" class="n">Dec. 31, 2023</th><th scope="col" class="n">Dec. 31, 2022</th></tr></thead>
+  <tbody><tr><th scope="row">Total revenue</th><td class="n">20,407</td><td class="n">17,859</td><td class="n">17,873</td></tr></tbody>
+</table></div>
+        <figcaption><a class="out " href="https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/R4.htm" rel="noopener noreferrer" target="_blank">10-K filed Feb 25, 2025, income statement<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></figcaption>
+      </figure>
+    </div>
+    <div>
+      <h2>What the database holds</h2>
+      <div class="scroll" tabindex="0" role="region" aria-label="$ millions"><table class="plain " translate="no">
+  <thead><tr><th scope="col" class="n">$ millions</th><th scope="col" class="n">Tag: Revenues</th><th scope="col">Tag: contract revenue</th><th scope="col" class="n">Total revenue</th></tr></thead>
+  <tbody><tr><th scope="row">BlackRock 2024</th><td class="n">12,794</td><td class="n">20,407</td><td class="n">20,407</td></tr><tr><th scope="row">MetLife 2025</th><td class="n">77,084</td><td class="n">2,436</td><td class="n">77,084</td></tr><tr><th scope="row">ICE 2025</th><td class="n">not used</td><td class="n">12,640</td><td class="n">12,640</td></tr></tbody>
+</table></div>
+
+    </div>
+  </section>
+
+
+
+
+  <section class="wrap cols2">
+    <div class="text"><h2>What to watch for</h2><p>ICE prints two totals on one statement: $12,640 million before transaction costs and $9,931 million after. Both are right. The data dictionary has to say which one is meant.</p></div>
+    <div>
+      <h2>The pages to check</h2>
+      <ul class="links"><li><a class="out " href="https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/R4.htm" rel="noopener noreferrer" target="_blank">The page quoted above<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out " href="https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/R135.htm" rel="noopener noreferrer" target="_blank">BlackRock revenue from related parties<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out " href="https://www.sec.gov/Archives/edgar/data/1099219/000109921926000013/R5.htm" rel="noopener noreferrer" target="_blank">MetLife income statement<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out " href="https://www.sec.gov/Archives/edgar/data/1099219/000109921926000013/R191.htm" rel="noopener noreferrer" target="_blank">MetLife revenue from customers<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li><li><a class="out " href="https://www.sec.gov/Archives/edgar/data/1571949/000157194926000004/R5.htm" rel="noopener noreferrer" target="_blank">ICE income statement<svg class="i" aria-hidden="true"><use href="#i-out"/></svg></a></li></ul>
+    </div>
+  </section>
+
+
+  <section class="wrap">
+    <h2 id="review">Human review</h2>
+    <details>
+      <summary>Try the review checklist</summary>
+      <p class="source">Practice only. These checks reset on reload and do not sign the case.</p>
+      <p><label><input type="checkbox"> Open the source filings and check the reporting periods.</label></p>
+      <p><label><input type="checkbox"> Match the line item, units and sign to the source table.</label></p>
+      <p><label><input type="checkbox"> Reconcile the change or document the remaining difference.</label></p>
+    </details>
+    <p class="signed">Not reviewed by the author yet. The 6 figures behind it match the SEC pages by row, column, unit and sign.</p>
+    <p class="onward">Next: <a class="go" href="./ntap.html">NetApp, fiscal 2021: two start dates for the same year</a></p>
+  </section>
+</article>
+</main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <p>Independent research on public SEC EDGAR filings through Dec 25, 2026. Not affiliated with the SEC or any company shown. Not investment advice.</p>
+    </div>
+  </footer>
+  <script src="./app.js"></script>
+</body>
+</html>

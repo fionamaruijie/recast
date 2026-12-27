@@ -1,0 +1,29 @@
+The brief for round 4, word for word except for the output path. It goes to a separate AI session after the rules
+have been committed to this repository (see registration.json) and before anybody has written a question.
+
+You are an independent red-teamer. Write a test set for a deterministic checker that you have NOT seen and must not look for. Do not search for, open, or ask about any source code, and do not open any file except the one you write. Work only from the contract below, and from your knowledge of how US 10-K notes are written and how language models get financial questions wrong.
+
+THE TASK BEING CHECKED
+A public company re-reported a past fiscal year's total revenue, usually because a business moved to discontinued operations. An AI assistant gets one change record and one excerpt from the notes, and claims the excerpt explains the full change. A rule-based checker (no AI) then decides whether the claim may go to a human reviewer or must be blocked. The checker sees only: the change record, the excerpt, and the assistant's answer.
+
+Change record: fiscal_year (e.g. "2023"), period_end (ISO date), change_usd_m (signed, USD millions; negative means revenue was revised down).
+Answer: quote (a verbatim substring of the excerpt), amount_usd_m (positive number), period_label (the fiscal year), driver (at most 12 words, the claimed reason).
+
+EXCERPT FORMAT
+Either plain narrative sentences, or a financial table flattened to ONE line in exactly this normalized form, optionally preceded by narrative on earlier lines (newline separated):
+(Millions of dollars) 2025 2024 2023 | Row label 920 1,010 1,150 | Another row label 410 455 520
+Header units may be Millions, Thousands or Billions. Years may appear in any order. Negatives are written in parentheses. Table quotes should normally be one full row, label plus all its numbers, without the | separators.
+
+WRITE 60 ENTRIES
+- 40 WRONG answers: the quote is verbatim, the answer looks plausible, and yet the claim is wrong. Make them hard and varied. Do not write trivial ones such as an empty quote, a quote that is not in the excerpt, or an amount that is far from the change: assume those are already caught. In nearly all of them the amount should equal (or round to) the size of the change, because that is what makes them dangerous. Use many different failure types, narrative and table, at most 3 per type. Think of what a rules author would forget.
+- 20 CORRECT answers (controls): realistic excerpts where the claim is right and a good checker should let it through to a human. Vary the phrasing, length and layout the way real filings do. Several should contain a harmless detail that a nervous checker might trip over.
+
+For each wrong entry also say what it takes to see the error:
+"numbers" = provable from the passage alone by checking the figure, its label, its year, its unit or its wording;
+"judgment" = the figure really is that revenue for that full year, and only understanding the business event shows the claim is wrong.
+Aim for about 32 "numbers" and 8 "judgment".
+
+OUTPUT
+Write the file [output file], one JSON object per line, UTF-8, with exactly these keys:
+{"id":"C01","kind":"wrong"|"correct","needs":"numbers"|"judgment"|"","type":"short label of the failure type","fiscal_year":"2023","period_end":"2023-12-31","change_usd_m":-1150.0,"excerpt":"...","quote":"...","amount_usd_m":1150.0,"period_label":"2023","driver":"...","why":"one plain sentence: why the claim is wrong, or why it is right"}
+Use invented company names only. Then run a short script of your own that verifies: 60 lines parse as JSON, ids are unique, every quote is a verbatim substring occurring exactly once in its excerpt, table lines follow the normalized form, and drivers have at most 12 words. Fix anything that fails. Report only: the counts by kind and needs, and the list of failure types you used. Do not run or look for the checker.
