@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% set c = site.counts %}
+{% set m = site.method %}
+{% block title %}Method | Recast{% endblock %}
+{% block description %}From {{ c.filings }} annual reports to {{ c.big }} wrong growth rates: every step, count, definition and known limit.{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>From {{ c.filings }} annual reports to {{ c.big }} wrong growth rates</h1>
+  <p class="prose">The revenue figures come from the SEC's public company data, loaded into SQLite and compared with SQL. Figures quoted from notes are found on the SEC page by row and column.</p>
+</div>
+
+<section class="wrap part">
+  <h2>What is counted at each step</h2>
+  <ol class="funnel">
+    <li><b translate="no">{{ c.issuers }}</b><div><h3>Companies</h3><p>{% if site.demo %}{{ site.sample }}.{% else %}The {{ site.ranked }} largest U.S.-listed companies by the public float they report, plus FactSet, JLL and Clearwater Analytics, added by choice. None of those three has an error of a point or more.{% endif %}</p></div></li>
+    <li><b translate="no">{{ c.filings }}</b><div><h3>Annual reports since June 2020</h3><p>A year is a period of 350 to 380 days. The "fiscal year" label in the data is not used.</p></div></li>
+    <li><b translate="no">{{ c.proven }}</b><div><h3>Reports that prove their own revenue line</h3><p>Costs plus profit has to equal one of the tagged revenue amounts. Where it does not, the report is set aside.</p></div></li>
+    <li><b translate="no">{{ c.pairs }}</b><div><h3>Growth rates to compare</h3><p>Two years printed side by side in at least one report, at {{ c.checked }} companies.</p></div></li>
+    <li><b translate="no">{{ c.held }}</b><div><h3>Stopped by the rule</h3><p>A newer report changed this year and does not print the year before.</p></div></li>
+    <li><b translate="no">{{ c.any_pairs }}</b><div><h3>Held</h3><p>No annual report prints the rate, to half a basis point. The other {{ c.released }} moved by a rounding amount and are released.</p></div></li>
+    <li><b translate="no">{{ c.big }}</b><div><h3>Off by a full point or more</h3><p>At {{ c.big_issuers }} companies. For {{ c.tagged }} of the {{ c.big }} the newer report shows discontinued operations for that year. One of those, Citigroup, reported more revenue than before, so a sale is not the reason. That leaves {{ c.removed }} with a business that left and {{ c.not_removed }} with a change in accounting or presentation, or a correction.</p></div></li>
+  </ol>
+</section>
+
+<section class="wrap part" id="rule">
+  <h2>When to hold a growth rate</h2>
+  <p class="prose">The rule flagged {{ c.held }} rates. Of these, {{ c.released }} matched within rounding tolerance. The remaining {{ c.any_pairs }} include {{ c.big }} large gaps and {{ c.small }} smaller ones. The website, quiz, command line and download all use the same decision table. <code>revision</code> holds the latest value of each year and the report it came from. <code>seen</code> is the newest report that prints both years.</p>
+  <h3>Review worksheet</h3>
+  <p class="prose"><a href="./review_queue.csv" download>Download the worksheet</a> for filing links, changes by line and questions to check. Dollar changes compare the later figure with the earlier one. Blank differences mean missing or conflicting facts. Notes are manually sourced leads. A historical summary never releases the mixed value.</p>
+  {% if site.history %}
+  <h3 id="historical-display">When a historical summary is available</h3>
+  <p class="prose">For {{ site.history|length }} of the {{ c.any_pairs }} held rates, a reader can still use a historical summary rounded to one decimal place. Both amounts come from the same annual report. The mixed value stays on hold.</p>
+  <details><summary>How a historical summary qualifies</summary><p class="prose">We check two overlapping years for compatible precision or matching changes in revenue and transaction fees. For processing fees reclassified against revenue, we require both revised years in one schedule, equal expense offsets and unchanged earnings including discontinued operations across four years. The earlier and revised pairs must round to the same rate. Schedules, filing precision and fee details were transcribed manually. These checks alone cannot establish why a figure changed.</p></details>
+  <ul>{% for h in site.history %}<li><a href="./companies.html#{{ h.ticker }}">{{ h.ticker }}</a> · {{ h.year_end }} · <strong>{{ h.display }}</strong> · <a href="{{ h.url }}">Source 10-K</a>{% if h.bank_source is defined %} · Selected financial data, note 1 ({{ h.amounts }} in $ millions) · <a href="{{ h.bank_source }}">Earlier schedule</a>{% else %} · <a href="{{ h.newer_url }}">Later filing</a>{% endif %}{% if h.fee_source is defined %} · <a href="{{ h.fee_source }}">Earlier report confirming both figures</a>{% endif %}{% if h.changed %} · Corrected from {{ h.mixed_display }} for this summary only. <a href="{{ h.confirmation }}">Second matching report</a>{% endif %}</li>{% endfor %}</ul>
+  {% endif %}
+  <pre tabindex="0" translate="no"><code>{{ m.rule_sql }}</code></pre>
+  <p class="source">HOLD: no annual report prints the rate. RELEASE: the rule fired and the rate still equals a printed one. PUBLISH: the rule did not fire. The rule needs the old value, so a table that overwrites history cannot run it.</p>
+</section>
+
+<section class="wrap part cols2 text">
+  <div>
+    <h2>The two growth rates</h2>
+    <p><b>In one report.</b> Take the newest annual report that prints both years and divide its two numbers. Both sit on one page, under one set of accounting rules. That is good evidence that they are comparable. It is not proof, because some new rules are adopted without changing earlier years.</p>
+    <p><b>From the latest figures.</b> Keep the most recently filed revenue for each year, then divide. A table that overwrites history gives this one, and so does the SEC's frames service, which returns the last fact filed for each company and period.</p>
+  </div>
+  <div>
+    <h2>What the SEC's own feed returned</h2>
+    <p>The {{ c.big }} wrong rates were looked up on the live service one by one on {{ site.read.on }}. It returned both figures behind {{ c.feed_same }} of them. For {{ c.feed_updated }} it held a newer figure for the year before, from an 8-K. For {{ c.feed_absent }}, {{ site.exceptions | selectattr("feed", "equalto", "absent") | selectattr("big") | map(attribute="name") | sort | join(" and ") }}, it had no figure for one of the two years.</p>
+    <p class="links-row"><a class="go" href="./sec_feed_check.csv" download>Each answer it gave</a>{{ p.out("https://www.sec.gov/search-filings/edgar-application-programming-interfaces", "The SEC on this service") }}</p>
+  </div>
+  <div>
+    <h2>Quarterly warning · original test</h2>
+    <p>Three quarters should add up to the nine months printed beside them. In {{ m.quarters.checks }} checks, {{ m.quarters.exact }} add up to the dollar and {{ m.quarters.broken }} are off by more than $2 million and 0.05%. For {{ site.watch.warned }} of those the next annual report could be checked, and all {{ site.watch.right }} broke a growth rate, about {{ site.watch.days }} days later. {{ site.watch.missed }} of the {{ site.watch.errors }} large gaps came without a warning. A change first reported at year-end can escape this check.</p><p>Checking replacement revenue tags raised coverage from {{ site.early.baseline }} to {{ site.early.caught }} of {{ site.early.total }} in a historical replay. <a href="./index.html#early">See the evidence and unresolved alerts</a>.</p>
+    <p>The check runs on the first 10-Q to print the nine months, with each quarter at its latest value on that day.</p>
+  </div>
+  <div>
+    <h2>What was already known</h2>
+    <p>S&amp;P sells a point-in-time history of Compustat that keeps every change to a figure and its date. What this adds is a count, a rule that fits in one query, a warning that comes before the annual report, and the SEC page behind every figure, all from public data.</p>
+    <p>{{ p.out("https://www.marketplace.spglobal.com/en/datasets/compustat-financials-(8)", "S&P on Compustat") }}</p>
+  </div>
+</section>
+
+<section class="wrap part" id="left-out">
+  <h2>What the proof step misses</h2>
+  <p class="prose">{{ c.unproven }} reports could not prove their revenue line, and lenders are left out more often than others. So the question was asked again without any proof: one tag per company, the same tag in both years.</p>
+  {{ p.grid(["", "Companies", "Growth rates", "Off by a point or more", "Share", "Sign changes"], m.replication) }}
+  {% if m.missed %}
+  <p class="source">{{ m.outside }} companies are outside the main count. {{ m.left_out_companies }} of them have two comparable years under a single tag and are in the second row.</p>
+  {% endif %}
+</section>
+{% if m.missed %}
+<section class="wrap part cols2">
+  <div class="text">
+    <h2>{{ m.missed_companies | length }} companies the main count leaves out</h2>
+    <p>The proof step had set aside the report that shows the change. Their figures were found on the SEC pages too, in the same strict way. So {{ c.big_issuers }} is a minimum.</p>
+    <p>The looser test also raises {{ m.false_alarms | length }} false alarm, {{ m.false_alarms | join(", ") }}. Its tag held part of revenue in one report and all of it in the next.</p>
+  </div>
+  <div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Companies the main count leaves out"><table class="plain" translate="no"><thead><tr><th scope="col">Company</th><th scope="col">Year ended</th><th scope="col">In one report</th><th scope="col">Latest figures</th></tr></thead>
+    <tbody>{% for g in m.missed %}<tr><th scope="row"><a href="./companies.html#{{ g.ticker }}">{{ g.name }}</a></th><td>{{ g.year }}</td><td>{{ g.filing }}</td><td>{{ g.latest }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+</section>
+{% endif %}
+
+<section class="wrap part cols2">
+  <div>
+    <h2>Why reports were set aside</h2>
+    <div class="scroll" tabindex="0" role="region" aria-label="Why reports were set aside"><table class="plain"><thead><tr><th scope="col">Reports</th><th scope="col">Share</th><th scope="col" class="words">What happened</th></tr></thead>
+    <tbody>{% for n, share, text in m.statuses %}<tr><td translate="no">{{ n }}</td><td translate="no">{{ share }}</td><td class="words">{{ text }}</td></tr>{% endfor %}</tbody></table></div>
+  </div>
+  <div class="text">
+    <h2>Who was set aside more</h2>
+    {{ p.grid(["", "Reports used", "Share"], m.banks) }}
+    <p>{{ m.proof.exact }} reports add up to the dollar and {{ m.proof.close }} to within $1 million. The other {{ m.proof.loose }} pass on a wider limit, the larger of $2 million and 0.05% of revenue.</p>
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>Limits</h2>
+  <ul class="limits">
+    <li>Annual revenue only. Nothing here was tested on profit, balance sheet or per-share figures.</li>
+    <li>The {{ site.ranked }} ranked companies are today's large ones, so firms bought or delisted since 2020 are missing. Clearwater Analytics is the exception. It was added by hand and filed to end its registration in July 2026.</li>
+    <li>The data starts with reports from June 2020. For fiscal 2019 and earlier, the first figure shown may already be a re-reported one.</li>
+    <li>Figures that first appear in a press release or an untagged 8-K exhibit are not visible. BD published its new 2024 total that way in April 2026, seven months before the tagged report.</li>
+    <li>Public float is reported once a year by the company itself. {{ m.pool.scaled }} of {{ m.pool.eligible }} candidates had a units error, found because the float was more than 40 times total assets.</li>
+    <li>The first lead on each error comes from a tag in the newer report. It says where to look. It does not establish the cause.</li>
+    <li>An 8-K from May 2023 does print Equitable's new 2021 figure beside its old 2020 one. That year is still counted, because no annual report prints the two together.</li>
+    <li>GE and ICE could not be proven by arithmetic. Their revenue lines were matched to the statement page by row, column, unit and sign. Both are shown and neither is counted.</li>
+  </ul>
+</section>
+
+<section class="wrap part">
+  <h2>Details</h2>
+  <details><summary>The {{ m.identities | length }} sums that can prove a revenue line</summary><ol class="sums">{% for i in m.identities %}<li>{{ i }} = revenue</li>{% endfor %}</ol></details>
+  <details><summary>How much the half-basis-point cutoff matters</summary>
+    <p>A wider or tighter cutoff changes how many small errors are listed. The large ones stay the same.</p>
+    {{ p.grid(["Cutoff, basis points", "Held", "Off by a point or more"], m.cutoffs, "narrow") }}
+  </details>
+  <details><summary>What was read back from the SEC</summary><p>{{ site.read.all }} figures on {{ site.read.pages }} pages: the {{ site.read.amounts }} behind the {{ c.big }} errors, the ones quoted in the cases, and the quarters behind the four warnings. Each has to sit in the right row and the right column, in the right unit, with the right sign. <a href="./source_check.csv" download>The list</a> gives all of that for each figure.</p></details>
+</section>
+{% endblock %}

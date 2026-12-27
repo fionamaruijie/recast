@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% set c = site.counts %}
+{% set h = site.hero %}
+{% set w = site.watch %}
+{% block title %}Research note: growth rates no annual report prints | Recast{% endblock %}
+{% block content %}
+<div class="wrap note-bar"><p>One-page research summary · {{ site.as_of }}</p>{% if not site.demo %}<a class="btn" href="./Recast_Research_Note.pdf" download>Download the PDF</a>{% endif %}</div>
+<article class="sheet">
+  <header>
+    <h1>At {{ c.big_issuers }} of {{ c.checked }} large companies, the latest figures give a growth rate no annual report prints</h1>
+    <p>{% if site.byline %}{{ site.byline.name }}. {% endif %}{{ c.issuers }} U.S.-listed companies, SEC filings through {{ site.as_of }}.</p>
+  </header>
+  <p class="sheet-lead">Becton Dickinson's revenue grew {{ h.filing | replace("+", "") }} in fiscal 2024. Combining the latest figures for each year implies a decline of {{ h.latest | replace("−", "") }}. In 2026 BD spun off a business and re-reported 2024 without it. An annual report prints three years, so 2023 had dropped out and kept the old total. The two circled figures cover different businesses.</p>
+  {{ p.reports(site.opening.reports) }}
+  <h2>{{ c.flips }} of the {{ c.big }} errors change the sign</h2>
+  <p>The median error is {{ c.median_gap }} percentage points. The SEC's data feed returned {{ c.feed_same }} of the {{ c.big }} wrong pairs when asked. These are the years where growth and decline trade places: the same-report rate, then the rate from the latest figures.</p>
+  <ul class="sheet-list" translate="no">
+    {% for e in site.exceptions if e.flip %}<li><span>{{ e.name }} <small>{{ e.year }}</small></span><span class="ink-a">{{ e.filing }}</span><span>{{ p.mixed(e.latest) }}</span></li>{% endfor %}
+  </ul>
+  <div class="sheet-cols">
+    <div><h2>How to catch it</h2><p>If a newer report changed this year's revenue and no longer prints the year before, hold the growth rate until somebody has compared the two reports. That stops {{ c.held }} of {{ c.pairs }} rates, and {{ c.released }} of those turn out to be rounding. It only works if the old value and its report are kept.</p></div>
+    <div><h2>Early warning</h2><p>Quarterly figures failed to add up to nine-month revenue ahead of {{ w.right }} of {{ c.big }} large gaps. The median lead was {{ w.days }} days. Checking for changes in revenue tags raised coverage to {{ site.early.caught }} of {{ c.big }} on the same sample.</p></div>
+    <div><h2>Limits</h2><p>Annual revenue only. {{ c.unproven }} of {{ c.filings }} reports could not prove their revenue line and are left out, and a looser test finds {{ site.method.missed_companies | length }} more companies. Two of ten worked cases do not tie yet. AI tools wrote most of the code. The author has signed {{ site.signoff.done }} of {{ site.signoff.total }} cases.</p></div>
+  </div>
+</article>
+{% endblock %}

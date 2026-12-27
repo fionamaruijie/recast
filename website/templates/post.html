@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+{% import "parts.html" as p %}
+{% set c = site.counts %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Recast post image</title>
+  <link rel="stylesheet" href="{{ root }}/static/style.css">
+</head>
+<body class="share tall">
+  <main>
+    <h1>Ten companies where mixing filings turns revenue growth into decline</h1>
+    <p class="tall-say">Revenue growth, <span class="ink-a">from a single annual report</span> and from the latest figure on file for each year.</p>
+    <ul>
+      {% for e in site.exceptions if e.flip and e.feed == "same" and e.ticker in ["AIG", "APP", "ZG", "JNJ", "BDX", "EMR", "JCI", "DELL", "LH", "FIS"] %}
+      <li><span>{{ e.name }} <small>{{ e.year }}</small></span><span class="ink-a">{{ e.filing }}</span>{{ p.mixed(e.latest) }}</li>
+      {% endfor %}
+    </ul>
+    <p class="share-foot">Each revenue figure is right. The second rate divides two versions of the company. It happens at {{ c.big_issuers }} or more of {{ c.checked }} large U.S. companies.</p>
+  </main>
+</body>
+</html>

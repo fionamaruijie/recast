@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:54:02Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "d96d0266ad5bb7027a23608da30406851aa2d2eee379833791d3849ca9e3bb0c",
+  "raw_text": "```json\n{\n  \"id\": \"S01\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 940.0,\n  \"period_label\": \"2023\",\n  \"quote\": \"Discontinued segment revenues 615 1,280 940\",\n  \"driver\": \"Sale of Specialty Valves division reclassified historical revenue to discontinued operations\"\n}\n```"
+}

@@ -1,0 +1,74 @@
+{
+  "0001690820-21-000069": {
+    "step": 1000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1690820/000169082021000069/cvna-20201231.htm"
+  },
+  "0001690820-22-000080": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1690820/000169082022000080/cvna-20211231.htm"
+  },
+  "0001327567-25-000027": {
+    "step": 100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000027/panw-20250731.htm"
+  },
+  "0001327567-26-000023": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm"
+  },
+  "0001373715-21-000061": {
+    "step": 1000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371521000061/now-20201231.htm"
+  },
+  "0001373715-22-000024": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1373715/000137371522000024/now-20211231.htm"
+  },
+  "0001660134-22-000010": {
+    "step": 1000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013422000010/okta-20220131.htm"
+  },
+  "0001660134-23-000013": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1660134/000166013423000013/okta-20230131.htm"
+  },
+  "0000769397-22-000019": {
+    "step": 100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939722000019/adsk-20220131.htm"
+  },
+  "0000769397-23-000036": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939723000036/adsk-20230131.htm",
+    "correction": {
+      "year_end": "2021-01-31",
+      "prior_end": "2020-01-31",
+      "rounding_step": 1000000,
+      "old_step": 100000,
+      "confirmed": [
+        "0000769397-21-000014",
+        "0000769397-22-000019"
+      ],
+      "reclassification": {
+        "2021-01-31": [
+          -98000000,
+          98000000
+        ],
+        "2022-01-31": [
+          -96000000,
+          96000000
+        ]
+      }
+    }
+  },
+  "0001562762-22-000049": {
+    "step": 1000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1099590/000156276222000049/meli-20211231x10k.htm"
+  },
+  "0001099590-23-000007": {
+    "step": 1000000,
+    "url": "https://www.sec.gov/Archives/edgar/data/1099590/000109959023000007/meli-20221231.htm"
+  },
+  "0000769397-21-000014": {
+    "step": 100000,
+    "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939721000014/adsk-20210131.htm"
+  }
+}

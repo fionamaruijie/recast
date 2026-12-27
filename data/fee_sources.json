@@ -1,0 +1,15 @@
+{
+ "0001120193-22-000007": {
+  "paired": "0001120193-21-000011",
+  "old_url": "https://www.sec.gov/Archives/edgar/data/1120193/000112019321000011/ndaq-20201231.htm",
+  "new_url": "https://www.sec.gov/Archives/edgar/data/1120193/000112019322000007/ndaq-20211231.htm",
+  "confirmation": "https://www.sec.gov/Archives/edgar/data/1120193/000112019320000004/ndaq1231201910-k.htm",
+  "earlier_pair_usd": [4262000000,4277000000],
+  "year_end":"2019-12-31","prior_end":"2018-12-31",
+  "classification":"transaction_fees",
+  "rebates_and_fees_usd_millions": {
+   "2019-12-31":[[1327,400],[1324,399]],
+   "2020-12-31":[[2029,695],[2028,694]]
+  }
+ }
+}

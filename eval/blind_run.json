@@ -1,0 +1,10 @@
+{
+  "ran_on": "2026-12-26",
+  "written_by": "a separate AI session that was given the task and the answer format, not the rules",
+  "questions": "eval/redteam_blind.jsonl",
+  "questions_sha256": "ad026455acf85e0ad2c814e51c29ff7d33b87202b3d281cffa2b559f61fd8761",
+  "checker_sha256": "f8f10132ce374f8ca3e6fe510af4260f79217f9cc3727682277f64e7fee301f2",
+  "wrong_numbers_blocked": [25, 32],
+  "wrong_judgment_blocked": [1, 8],
+  "right_answers_blocked": [12, 15]
+}

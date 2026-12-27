@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% block title %}Ten worked cases | Recast{% endblock %}
+{% block description %}Six companies that changed a year they had already reported, and four places where the data itself misleads. Each case ties to the note it came from.{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Ten worked cases</h1>
+  <p class="prose">Six companies changed a year they had already reported. In each one the change is traced to a note and tied back to the income statement. Two of them do not tie yet. The last four are places where the data itself misleads.</p>
+</div>
+<section class="wrap part">
+  {% if site.get("portfolio") %}
+  <div id="review">
+    <h2>How human review works</h2>
+    <p class="prose">The code checks each figure against its row, column, unit and sign. A reviewer then reads the original filing and enters the figures independently before seeing the recorded amounts. A signature applies only to that version of the evidence.</p>
+    <p class="source">This demo shows the review status. Signatures are recorded offline. A reviewer can confirm the figures and still leave a difference unresolved.</p>
+    <p class="acts"><a class="go" href="./bdx.html#review">Walk through BD</a><a class="go" href="./ge.html#review">Explore an unresolved difference</a></p>
+  </div>
+  <br>
+  {% endif %}
+  <h2>Why the year changed</h2>
+  <p class="case-head" aria-hidden="true"><span></span><span>Printed</span><span>Latest figures</span><span>Does the change tie to the note?</span></p>
+  <ul class="case-list">
+    {% for c in site.cases if c.group == "recast" %}
+    <li><a href="./{{ c.id }}.html">
+      <span><b>{{ c.short }}</b><small>{{ c.title.split(":")[0] }}</small></span>
+      <span class="rate ink-a" translate="no">{{ c.rates.filing }}</span>
+      <span class="rate">{{ p.mixed(c.rates.latest) }}</span>
+      <span class="state{% if not c.ties %} todo{% endif %}">{{ c.state }}</span>
+    </a></li>
+    {% endfor %}
+  </ul>
+</section>
+<section class="wrap part">
+  <h2>Where the data misleads</h2>
+  <ul class="case-list"><li class="traps">
+    {% for c in site.cases if c.group == "trap" %}<a href="./{{ c.id }}.html"><span><b>{{ c.short }}</b><small>{{ c.title.split(":")[0] }}</small></span></a>{% endfor %}
+  </li></ul>
+</section>
+{% endblock %}

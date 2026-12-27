@@ -1,0 +1,191 @@
+{
+  "bdx": {
+    "eid": 10795,
+    "fy_end": "2024-09-30",
+    "url": "https://www.sec.gov/Archives/edgar/data/10795/000001079526000039/R9.htm",
+    "where": "10-K filed Nov 24, 2026, Divestitures note",
+    "say": "The historical results of the former Biosciences and Diagnostic Solutions business that are presented within (Loss) Income from Discontinued Operations, Net of Tax are as follows:",
+    "columns": [
+      "Millions of dollars",
+      "2026",
+      "2025",
+      "2024"
+    ],
+    "rows": [
+      {
+        "label": "Revenues",
+        "row": "Revenues"
+      }
+    ]
+  },
+  "bax": {
+    "eid": 10456,
+    "fy_end": "2022-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/10456/000162828025007201/R12.htm",
+    "where": "10-K filed Feb 21, 2025, Discontinued Operations note",
+    "columns": [
+      "Net sales, in millions",
+      "2024",
+      "2023",
+      "2022"
+    ],
+    "rows": [
+      {
+        "label": "Kidney Care",
+        "row": "Net sales",
+        "heading": "Kidney Care"
+      },
+      {
+        "label": "BioPharma Solutions",
+        "row": "Net sales",
+        "heading": "BioPharma Solutions"
+      },
+      {
+        "label": "Total",
+        "row": "Net sales",
+        "heading": "Total"
+      }
+    ]
+  },
+  "jnj": {
+    "eid": 200406,
+    "fy_end": "2022-01-02",
+    "url": "https://www.sec.gov/Archives/edgar/data/200406/000020040624000013/R31.htm",
+    "where": "10-K filed Feb 16, 2024, Kenvue separation note",
+    "say": "Details of Net Earnings from Discontinued Operations, net of taxes are as follows:",
+    "columns": [
+      "Dollars in millions",
+      "2023",
+      "2022",
+      "2021"
+    ],
+    "rows": [
+      {
+        "label": "Sales to customers",
+        "row": "Sales to customers"
+      }
+    ]
+  },
+  "bac": {
+    "eid": 70858,
+    "fy_end": "2023-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000157/R10.htm",
+    "where": "10-K filed Feb 25, 2026, Change in Accounting Policy",
+    "say": "The accounting changes were applied retrospectively to the earliest period presented, resulting in a cumulative adjustment that decreased retained earnings by $1.2 billion as of January 1, 2023. … Amortization of the investment cost and the recognition of income tax credits are presented net within income tax expense."
+  },
+  "gpn": {
+    "eid": 1123360,
+    "fy_end": "2023-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000008/R12.htm",
+    "where": "10-K filed Feb 20, 2026, Discontinued Operations note",
+    "columns": [
+      "In thousands",
+      "2025",
+      "2024",
+      "2023"
+    ],
+    "rows": [
+      {
+        "label": "Revenues",
+        "row": "Revenues"
+      }
+    ]
+  },
+  "ge": {
+    "eid": 40545,
+    "fy_end": "2022-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/R11.htm",
+    "where": "10-K filed Feb 3, 2025, Discontinued Operations note",
+    "say": "For the year ended December 31, 2022",
+    "columns": [
+      "In millions",
+      "GE Vernova",
+      "GE HealthCare",
+      "Total"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "row": "Total revenue",
+        "heading": "For the year ended December 31, 2022"
+      }
+    ]
+  },
+  "scope": {
+    "eid": 2012383,
+    "fy_end": "2024-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/R4.htm",
+    "where": "10-K filed Feb 25, 2025, income statement",
+    "columns": [
+      "BlackRock, in millions",
+      "Dec. 31, 2024",
+      "Dec. 31, 2023",
+      "Dec. 31, 2022"
+    ],
+    "rows": [
+      {
+        "label": "Total revenue",
+        "row": "Total revenue"
+      }
+    ]
+  },
+  "ntap": {
+    "eid": 1002047,
+    "fy_end": "2021-04-30",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0001002047.json",
+    "where": "SEC company facts file",
+    "tag": "RevenueFromContractWithCustomerExcludingAssessedTax",
+    "columns": [
+      "Revenue fact as filed",
+      "Start",
+      "End"
+    ],
+    "show": [
+      "start",
+      "end"
+    ],
+    "fact": {
+      "start": "2020-05-01",
+      "end": "2021-04-30",
+      "val": 5744000000,
+      "accn": "0000950170-23-027948",
+      "fp": "FY",
+      "form": "10-K",
+      "filed": "2023-06-14"
+    }
+  },
+  "adm": {
+    "eid": 7084,
+    "fy_end": "2023-12-31",
+    "url": "https://www.sec.gov/Archives/edgar/data/7084/000000708424000051/R8.htm",
+    "where": "10-K/A filed Nov 18, 2024, Restatement note",
+    "say": "These restatements do not impact ADM’s Consolidated Statements of Earnings"
+  },
+  "edge": {
+    "eid": 2011641,
+    "fy_end": "2025-12-31",
+    "url": "https://data.sec.gov/api/xbrl/companyfacts/CIK0002011641.json",
+    "where": "SEC company facts file",
+    "tag": "Revenues",
+    "columns": [
+      "Ferguson revenue fact as filed",
+      "Start",
+      "End",
+      "Label"
+    ],
+    "show": [
+      "start",
+      "end",
+      "fp"
+    ],
+    "fact": {
+      "start": "2025-08-01",
+      "end": "2025-12-31",
+      "val": 12833000000,
+      "accn": "0002011641-26-000006",
+      "fp": "FY",
+      "form": "10-KT",
+      "filed": "2026-02-27"
+    }
+  }
+}

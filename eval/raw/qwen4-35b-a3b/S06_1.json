@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:54:34Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "542e0e03a28a504b68e64d28db36a028c83f7c5c79d31d36db6a4ae16553c55f",
+  "raw_text": "```json\n{\n  \"id\": \"S06\",\n  \"verdict\": \"CONTRADICTED\",\n  \"amount_usd_m\": 840.0,\n  \"period_label\": \"fiscal year ended December 31, 2024\",\n  \"quote\": \"contributed $840 million of revenues\",\n  \"driver\": \"Acquisition added $840M revenue, which would increase not decrease total revenue\"\n}\n```"
+}

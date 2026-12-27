@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:52:35Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "7d8e1c04f99511a10d98a3bbcda486cf6be2e35217daa7b6747091c62b75dd60",
+  "raw_text": "```json\n{\n  \"id\": \"R05\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 5056.0,\n  \"period_label\": \"2022\",\n  \"quote\": \"Total Discontinued Operations Net sales 4,513 4,922 5,056\",\n  \"driver\": \"Reclassification of discontinued operations businesses reduces reported total revenue\"\n}\n```"
+}

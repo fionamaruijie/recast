@@ -1,0 +1,7 @@
+{
+  "model_id": "inkling-2-mini:latest",
+  "ran_at": "2026-12-26T02:08:28Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "f3752c61781e98382dcaf8593139424e6844d08810c9e9690a63afb48654d5b4",
+  "raw_text": "{\"id\":\"R07\",\"verdict\":\"SUPPORTED\",\"amount_usd_m\":15035.0,\"period_label\":\"2021\",\"quote\":\"Sales to customers 10,036 14,953 15,035\",\"driver\":\"Consumer Health business reclassified as discontinued operations; prior periods recast\"}"
+}

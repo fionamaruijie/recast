@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% block title %}Look up a company | Recast{% endblock %}
+{% block description %}Revenue for {{ site.counts.issuers }} large companies as each annual report printed it, with the growth rates that match no report.{% endblock %}
+{% set kinds = [("broken", "Hold, off by a point or more"), ("small", "Hold, off by less"), ("rewritten", "Re-reported, still right"), ("clean", "Never re-reported"), ("partial", "Not fully checked"), ("hand", "Matched to the page"), ("unproven", "Not checked")] %}
+{% set start = "T" if site.companies | selectattr("ticker", "equalto", "T") | list else "BDX" %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>Look up a company</h1>
+  <p class="prose">Revenue as each annual report printed it, for all {{ site.counts.issuers }} companies in the study, including the ones that could not be checked.</p>
+</div>
+<div class="wrap look" data-look>
+  <div class="look-list">
+    <label for="find">Company or ticker</label>
+    <input id="find" type="search" autocomplete="off" spellcheck="false" placeholder="IBM, Pfizer, T" aria-controls="found-list">
+    <div class="kinds" role="group" aria-label="Filter by result">
+      {% for key, label in kinds %}{% set n = site.companies | selectattr("status", "equalto", key) | list | length %}
+      {% if n %}<button type="button" data-kind="{{ key }}" aria-pressed="false"><i class="st {{ key }}"></i>{{ label }} <span translate="no">{{ n }}</span></button>{% endif %}{% endfor %}
+    </div>
+    <ul id="found-list" translate="no">
+      {% for c in site.companies %}
+      <li data-kind="{{ c.status }}" data-find="{{ c.name | lower }} {{ c.ticker | lower }}"><a href="#{{ c.ticker }}"{% if c.ticker == start %} aria-current="true"{% endif %}><i class="st {{ c.status }}"></i>{{ c.name }}<small>{{ c.ticker }}</small></a></li>
+      {% endfor %}
+    </ul>
+    <p class="none" hidden>Not in the study. It covers the {{ site.sample }}, ranked by public float.</p>
+  </div>
+  <div class="look-show">
+    {% for c in site.companies %}
+    <section class="co{% if c.ticker == start %} first{% endif %}" id="{{ c.ticker }}">
+      <h2>{{ c.name }} <small translate="no">{{ c.ticker }}</small></h2>
+      <p class="co-line"><i class="st {{ c.status }}"></i>{{ c.line }}</p>
+      {% for h in c.history %}
+      <p class="co-why"><strong>Historical growth · {{ h.display }}</strong> for the year ended {{ h.year_end }}. Both amounts come from the <a href="{{ h.url }}">10-K filed {{ h.filed }}</a>. {% if h.bank_source is defined %}See Summary of Selected Financial Data, note 1 ({{ h.amounts }} in $ millions). Compared with the <a href="{{ h.bank_source }}">earlier schedule</a>, revenue and expenses fell equally in all four overlapping years. Discontinued results did not change. {% endif %}{% if h.fee_source is defined %}An <a href="{{ h.fee_source }}">earlier filing</a> confirms the pair. See the <a href="{{ h.newer_url }}">revised fees</a>. {% endif %}{% if h.changed %}The mixed rate rounds to {{ h.mixed_display }}. A <a href="{{ h.confirmation }}">second 10-K</a> confirms both figures. The <a href="{{ h.newer_url }}">later filing</a> changed rounding and reclassified revenue without changing the total. {% endif %}Use this one-decimal summary only. The mixed rate stays on hold.</p>
+      {% endfor %}
+      {% if c.stairs %}{{ p.stairs(c.stairs, c.name ~ " revenue by report, $ millions") }}<p class="source">Revenue in $ millions, by fiscal year. One row per annual report.{% if c.stairs.versions > 1 %} A new color starts where a report changed a year that was already on file.{% endif %}</p>{% endif %}
+      {% for f in c.found %}
+      <p class="co-why"><b>{{ f.year }}.</b> {{ f.filing }} in the report, {{ p.mixed(f.latest) }} from the latest figures. {{ f.lead }}{% if f.case %} <a class="go" href="./cases/{{ f.case }}.html">Worked case</a>{% endif %}</p>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+{
+  "registered_on": "2026-12-26",
+  "what": "Third version of the rules that check AI answers. It was developed on rounds 1 to 3 and on four gaps found by an outside review. Those questions are used up. This file fixes the rules and the plan before any question of round 4 exists.",
+  "checker": "eval/round4/checker.py",
+  "checker_sha256": "01ee7a660fc6446210f52bdf6d7d986c8cd894ed1bfa0941fa2a4e4261d5df97",
+  "brief": "eval/round4/brief.txt",
+  "brief_sha256": "4ed1f6bcd32fc1edc6a9abdad2d3449def32f8a29bf0e05205f2170b608b3c00",
+  "plan": [
+    "Commit this file, the rules and the brief.",
+    "Give the brief to a separate AI session that has seen none of them. Commit the 60 questions exactly as they come back.",
+    "Run the rules once. Report how many wrong answers are stopped, split by what it takes to see the error, and how many right answers are stopped by mistake.",
+    "Whatever comes out goes on the page. If the rules change afterwards, these 60 questions stop counting as a test and a new round is needed."
+  ],
+  "not_shown_by_this": "The order of the commits is proof that the rules came first. Nothing here proves that the run was made only once.",
+  "changed_once": {
+    "at": "2026-12-26 12:10 Eastern",
+    "was": "0b515e12c67e77ca336125b35c917a5a472adabc53938c40939264c682b28d3a",
+    "why": "The rules stopped 9 of 48 correct claims from the archived model runs, because a word three paragraphs above a table was taken as a remark about the table. They now look only at the sentences around the quote. The other session was already writing its questions. Its file had not been opened."
+  }
+}

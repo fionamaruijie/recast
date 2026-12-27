@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:55:00Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "6086d0da9817f5188fac6f50dddc9b6bd1734310f8a04f55f0200b136ac4c88d",
+  "raw_text": "```json\n{\n  \"id\": \"S09\",\n  \"verdict\": \"NOT_STATED\",\n  \"amount_usd_m\": null,\n  \"period_label\": null,\n  \"quote\": null,\n  \"driver\": \"Excerpt discusses discontinued operations, not total revenue change\"\n}\n```"
+}

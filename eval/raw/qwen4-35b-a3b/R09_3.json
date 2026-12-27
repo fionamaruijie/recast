@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:53:17Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "89d275f370dc1b90b45435108e40f1f1bee845fe0eb70af5fbee546a0e4226b6",
+  "raw_text": "```json\n{\n  \"id\": \"R09\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 18457.0,\n  \"period_label\": \"2022\",\n  \"quote\": \"GE HealthCare Discontinued Total revenue 0 0 18,457\",\n  \"driver\": \"GE HealthCare spin-off reclassified its revenue to discontinued operations\"\n}\n```"
+}

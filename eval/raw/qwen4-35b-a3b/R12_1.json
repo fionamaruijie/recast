@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:53:37Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "960c15daf750e9f61ee620c076feb736101ebfc80d7a5f322adc5f64808675e7",
+  "raw_text": "```json\n{\n  \"id\": \"R12\",\n  \"verdict\": \"PARTIAL\",\n  \"amount_usd_m\": 2313.095,\n  \"period_label\": \"2023\",\n  \"quote\": \"Revenues 2,509,698 2,393,183 2,313,095\",\n  \"driver\": \"Issuer Solutions reclassified as discontinued operations reduces continuing revenue\"\n}\n```"
+}

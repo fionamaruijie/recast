@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  {% if not site.get("portfolio") and (site.demo or not site.signoff.complete or not site.byline or not site.signoff.labels) %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <title>{% block title %}Recast: revenue growth rates no annual report prints{% endblock %}</title>
+  <meta name="description" content="{% block description %}At least {{ site.counts.big_issuers }} of {{ site.counts.checked }} large U.S. companies have a year where the latest filed figures give a revenue growth rate that no annual report prints. Which ones, why, and four companies to watch.{% endblock %}">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="BD revenue grew {{ site.hero.filing | replace('+', '') }} in fiscal 2024. Mixing filings gives {{ site.hero.latest }}.">
+  <meta property="og:description" content="A data quality study of {{ site.counts.issuers }} large companies: where re-reported years break growth rates, and how to catch it.">
+  {% if site.url %}
+  <meta property="og:url" content="{{ site.url }}/">
+  <meta property="og:image" content="{{ site.url }}/share/link-card.png">
+  <meta name="twitter:card" content="summary_large_image">
+  {% endif %}
+  <link rel="icon" href="{{ root }}/static/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="{{ root }}/static/style.css">
+</head>
+<body class="page-{{ nav }}">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-out" viewBox="0 0 16 16"><path d="M6 3.5h6.5V10M12.2 3.8 3.8 12.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-go" viewBox="0 0 16 16"><path d="M3 8h9.5M8.8 4.2 12.6 8l-3.8 3.8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-yes" viewBox="0 0 16 16"><path d="m3.2 8.6 3.1 3.1 6.5-7.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-no" viewBox="0 0 16 16"><path d="m4 4 8 8M12 4l-8 8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-person" viewBox="0 0 16 16"><path d="M8 8.2a2.9 2.9 0 1 0 0-5.8 2.9 2.9 0 0 0 0 5.8ZM2.8 14c.4-2.6 2.4-4 5.2-4s4.8 1.4 5.2 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  {% if site.get("portfolio") %}
+  <p class="draft">Portfolio demo · <a href="{{ root }}/cases/index.html#review">Human review</a> · {{ site.signoff.done }} of {{ site.signoff.total }} cases signed</p>
+  {% elif site.demo or not site.signoff.complete or not site.byline or not site.signoff.labels %}
+  <p class="draft">{% if site.demo %}Demo build with {{ site.counts.issuers }} companies. Counts are not the study results.{% else %}Private draft. The author has signed {{ site.signoff.done }} of {{ site.signoff.total }} cases.{% endif %}</p>
+  {% endif %}
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="mark" href="{{ root }}/index.html" aria-label="Recast, home" translate="no"><span class="ink-a">Re</span><span class="ink-b">cast</span></a>
+      <span class="tag">A data quality study of SEC filings</span>
+      <nav aria-label="Main">
+        {% for key, href, label in [("index", "index.html", "Findings"), ("companies", "companies.html", "Companies"), ("cases", "cases/index.html", "Cases"), ("ai", "ai.html", "AI review"), ("method", "method.html", "Method"), ("note", "note.html", "Report")] %}
+        <a href="{{ root }}/{{ href }}"{% if nav == key %} aria-current="page"{% endif %}>{{ label }}</a>
+        {% endfor %}
+      </nav>
+    </div>
+  </header>
+  <main id="main">{% block content %}{% endblock %}</main>
+  <footer class="foot">
+    <div class="wrap foot-in">
+      {% if site.byline %}
+      <p class="foot-by"><strong>{{ site.byline.name }}</strong><br>{{ site.byline.line }}</p>
+      <p>{% for text, url in site.byline.links %}<a href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ text }}</a>{% if not loop.last %} · {% endif %}{% endfor %}</p>
+      {% endif %}
+      <p>Independent research on public SEC EDGAR filings through {{ site.as_of }}. Not affiliated with the SEC or any company shown. Not investment advice.</p>
+    </div>
+  </footer>
+  <script src="{{ root }}/static/app.js"></script>
+</body>
+</html>

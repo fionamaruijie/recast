@@ -1,0 +1,176 @@
+{
+  "cases": [
+    {
+      "id": "bdx",
+      "code": "BDX",
+      "group": "recast",
+      "short": "Spun off Biosciences and Diagnostic Solutions",
+      "title": "Becton Dickinson, fiscal 2024: the Biosciences and Diagnostic Solutions spin-off",
+      "summary": "BD spun off its Biosciences and Diagnostic Solutions business on February 9, 2026, and it combined with Waters. The 10-K filed that November reports fiscal 2025 and 2024 without the business. Fiscal 2023 is no longer in the report, so the last figure on file for 2023 still includes it.",
+      "open": "The {like_for_like} is a calculation from the segment table in the 2025 report. BD has not reported fiscal 2023 without the business in any filing checked here.",
+      "links": [
+        [
+          "Segment table used for the comparable rate",
+          "https://www.sec.gov/Archives/edgar/data/10795/000001079525000099/R54.htm"
+        ],
+        [
+          "April 2026 8-K with the first re-reported figures",
+          "https://www.sec.gov/Archives/edgar/data/10795/000162828026023185/ex991042026.htm"
+        ]
+      ]
+    },
+    {
+      "id": "bax",
+      "code": "BAX",
+      "group": "recast",
+      "short": "Sold BioPharma Solutions, then Kidney Care",
+      "title": "Baxter, 2022: two sales, two re-reports",
+      "summary": "Baxter first reported 2022 revenue of ${first} million. After it sold BioPharma Solutions, the next 10-K put 2022 at ${middle} million. After it sold Kidney Care, the one after that put it at ${last} million.",
+      "open": "The {g_filing} comes from a report that still includes Kidney Care. A rate for Baxter as it stands today needs 2021 without Kidney Care, and these reports do not give it.",
+      "links": [
+        [
+          "Note on the BioPharma Solutions sale",
+          "https://www.sec.gov/Archives/edgar/data/10456/000162828024003932/R11.htm"
+        ]
+      ]
+    },
+    {
+      "id": "jnj",
+      "code": "JNJ",
+      "group": "recast",
+      "short": "Separated Kenvue, its consumer health business",
+      "title": "Johnson & Johnson, fiscal 2021: the Kenvue separation",
+      "summary": "Kenvue, the consumer health business, separated in 2023. Johnson & Johnson took it out of every year its next 10-K printed, which lowered fiscal 2021 by ${change} million. Fiscal 2020 had already dropped out of the report.",
+      "open": "Fiscal 2021 ended on January 2, 2022. A join on calendar year files it under 2022 and compares the wrong two years.",
+      "links": []
+    },
+    {
+      "id": "bac",
+      "code": "BAC",
+      "group": "recast",
+      "short": "Changed its accounting for tax-credit investments",
+      "title": "Bank of America, 2023: a change in accounting for tax credits",
+      "summary": "Late in 2025 the bank changed how it accounts for its tax-credit investments in housing, wind and solar. It applied the change back to January 1, 2023 and no further. Revenue for 2023 went up by ${change} million and income tax expense by ${tax} million, so net income went down by ${net} million.",
+      "open": "This one is easy to miss. Growth of {g_latest} looks like an ordinary year, and nothing was sold. The note describes the change but does not give the ${change} million. That figure only appears when the two income statements are compared.",
+      "links": []
+    },
+    {
+      "id": "gpn",
+      "code": "GPN",
+      "group": "recast",
+      "short": "Moved Issuer Solutions to discontinued operations",
+      "title": "Global Payments, 2023: the note and the income statement are ${residual} million apart",
+      "summary": "Global Payments moved its Issuer Solutions business to discontinued operations. The note says the business brought in ${removed} million in 2023. Reported 2023 revenue went down by ${change} million, which is ${residual} million less.",
+      "open": "The segment tables show where it sits. Issuer Solutions reported ${issuer} million. Take away the ${kept} million that moved into Merchant Solutions and the ${gone} million of sales between segments that no longer has to be taken out, and you get the ${change} million drop, to the dollar. The note is ${residual} million higher. That fits a note that still counts some sales to the rest of the company. Global Payments does not say so, and the case stays open until it does.",
+      "links": [
+        [
+          "Segment table in the report for 2024",
+          "https://www.sec.gov/Archives/edgar/data/1123360/000112336025000011/R111.htm"
+        ],
+        [
+          "Segment table in the report for 2025",
+          "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000008/R113.htm"
+        ],
+        [
+          "Parts that moved back to continuing operations",
+          "https://www.sec.gov/Archives/edgar/data/1123360/000112336026000008/R10.htm"
+        ]
+      ]
+    },
+    {
+      "id": "ge",
+      "code": "GE",
+      "group": "recast",
+      "short": "Separated GE HealthCare, then GE Vernova",
+      "title": "GE, 2022: three revenue figures on file",
+      "summary": "GE first reported 2022 revenue of ${first} million. After GE HealthCare left, an 8-K put it at ${middle} million. After GE Vernova left, the 10-K put it at ${last} million. From 2021 to 2023 GE grew {chained}, grew {first_chained} or shrank {direct}, depending on which reports are compared.",
+      "open": "The note gives the two businesses ${removed} million of 2022 revenue, ${residual} million more than the drop. Most of that has a likely source. In 2022 Aerospace sold ${inside} million to other GE segments, which the first total left out and which counts as outside sales once those segments are gone. That leaves ${rest} million, and GE's note does not cover any of it.",
+      "links": [
+        [
+          "Sales between segments, 2022 report",
+          "https://www.sec.gov/Archives/edgar/data/40545/000004054523000023/R152.htm"
+        ]
+      ]
+    },
+    {
+      "id": "scope",
+      "code": "BLK, MET, ICE",
+      "group": "trap",
+      "short": "The same tag means different things",
+      "title": "BlackRock, MetLife and ICE: which line is total revenue",
+      "summary": "BlackRock puts ${blk_wrong} million earned from related parties under the tag Revenues and its total, ${blk_right} million, under another. MetLife does the opposite. A script that always reads the same tag is wrong for one of them.",
+      "open": "ICE prints two totals on one statement: ${ice_gross} million before transaction costs and ${ice_net} million after. Both are right. The data dictionary has to say which one is meant.",
+      "links": [
+        [
+          "BlackRock revenue from related parties",
+          "https://www.sec.gov/Archives/edgar/data/2012383/000095017025026584/R135.htm"
+        ],
+        [
+          "MetLife income statement",
+          "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000013/R5.htm"
+        ],
+        [
+          "MetLife revenue from customers",
+          "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000013/R191.htm"
+        ],
+        [
+          "ICE income statement",
+          "https://www.sec.gov/Archives/edgar/data/1571949/000157194926000004/R5.htm"
+        ]
+      ]
+    },
+    {
+      "id": "ntap",
+      "code": "NTAP",
+      "group": "trap",
+      "short": "Two start dates for the same year",
+      "title": "NetApp, fiscal 2021: two start dates for the same year",
+      "summary": "NetApp's fiscal 2023 10-K tags fiscal 2021 revenue of ${revenue} million twice, with start dates six days apart. Operating income carries only the later date.",
+      "open": "The join has to use exact start and end dates. A join on the year label counts revenue twice or loses operating income.",
+      "links": [
+        [
+          "Income statement",
+          "https://www.sec.gov/Archives/edgar/data/1002047/000095017023027948/R4.htm"
+        ]
+      ]
+    },
+    {
+      "id": "adm",
+      "code": "ADM",
+      "group": "trap",
+      "short": "An amended 10-K with the same revenue",
+      "title": "ADM, 2023: an amended report with the same revenue",
+      "summary": "In November 2024 ADM amended its 2023 10-K to correct segment figures. Total revenue is the same in both versions, to the dollar, for all three years.",
+      "open": "This is the control. A check that fires on every amendment would have flagged it for nothing.",
+      "links": [
+        [
+          "Amended income statement",
+          "https://www.sec.gov/Archives/edgar/data/7084/000000708424000051/R2.htm"
+        ],
+        [
+          "Original income statement",
+          "https://www.sec.gov/Archives/edgar/data/7084/000000708424000009/R2.htm"
+        ]
+      ]
+    },
+    {
+      "id": "edge",
+      "code": "FERG, PLD",
+      "group": "trap",
+      "short": "Periods labeled FY that are not a year",
+      "title": "Ferguson and Prologis: periods that are not a year",
+      "summary": "Ferguson changed its year-end and filed a 10-KT that covers {ferg_days} days. Prologis tags single quarters inside its 10-K. The SEC's data file labels both FY, after the report they came from.",
+      "open": "So the check ignores that label and counts the days. A year is 350 to 380 of them.",
+      "links": [
+        [
+          "Ferguson income statement",
+          "https://www.sec.gov/Archives/edgar/data/2011641/000201164126000006/R3.htm"
+        ],
+        [
+          "Prologis quarterly data",
+          "https://www.sec.gov/Archives/edgar/data/1045609/000119312526051453/R111.htm"
+        ]
+      ]
+    }
+  ]
+}

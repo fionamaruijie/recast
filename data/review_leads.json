@@ -1,0 +1,50 @@
+{
+  "0000005272-24-000023": {
+    "url": "https://www.sec.gov/Archives/edgar/data/5272/000000527224000023/aig-20231231.htm",
+    "end": "2021-12-31",
+    "delta": 100000000,
+    "kind": "LDTI"
+  },
+  "0000820027-24-000015": {
+    "url": "https://www.sec.gov/Archives/edgar/data/820027/000082002724000015/amp-20231231.htm",
+    "end": "2021-12-31",
+    "delta": -54000000,
+    "kind": "LDTI"
+  },
+  "0000896159-24-000003": {
+    "url": "https://www.sec.gov/Archives/edgar/data/896159/000089615924000003/cb-20231231.htm",
+    "end": "2021-12-31",
+    "delta": -94000000,
+    "kind": "LDTI"
+  },
+  "0000005513-24-000015": {
+    "url": "https://www.sec.gov/Archives/edgar/data/5513/000000551324000015/unm-20231231.htm",
+    "end": "2021-12-31",
+    "delta": -6000000,
+    "kind": "LDTI"
+  },
+  "0000020286-24-000014": {
+    "url": "https://www.sec.gov/Archives/edgar/data/20286/000002028624000014/cinf-20231231.htm",
+    "end": "2021-12-31",
+    "delta": -4000000,
+    "kind": "LDTI"
+  },
+  "0000950170-25-024770": {
+    "url": "https://www.sec.gov/Archives/edgar/data/916076/000095017025024770/mlm-20241231.htm",
+    "end": "2022-12-31",
+    "delta": 300000,
+    "kind": "California divestitures"
+  },
+  "0001136893-25-000014": {
+    "url": "https://www.sec.gov/Archives/edgar/data/1136893/000113689325000014/fis-20241231.htm",
+    "end": "2022-12-31",
+    "delta": 1000000,
+    "kind": "Note 24"
+  },
+  "0000721371-24-000056": {
+    "url": "https://www.sec.gov/Archives/edgar/data/721371/000072137124000056/cah-20240630.htm",
+    "end": "2022-06-30",
+    "delta": -38000000,
+    "kind": "Note 1"
+  }
+}

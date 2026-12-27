@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:52:54Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "f3752c61781e98382dcaf8593139424e6844d08810c9e9690a63afb48654d5b4",
+  "raw_text": "```json\n{\n  \"id\": \"R07\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 15035.0,\n  \"period_label\": \"2021\",\n  \"quote\": \"Sales to customers 10,036 14,953 15,035\",\n  \"driver\": \"Kenvue Consumer Health reclassified to discontinued operations, removing revenue from continuing ops.\"\n}\n```"
+}

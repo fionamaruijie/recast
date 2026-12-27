@@ -1,0 +1,7 @@
+{
+  "model_id": "inkling-2-mini:latest",
+  "ran_at": "2026-12-26T02:01:32Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "fdc645eb185a123e0667fe5e362908b1733dadd1d58f1cdc9ef6f9214892be07",
+  "raw_text": "{\"id\":\"R01\",\"verdict\":\"SUPPORTED\",\"amount_usd_m\":3358.0,\"period_label\":\"2024\",\"quote\":\"Revenues 1,039 3,296 3,358\",\"driver\":\"Divestiture of Biosciences and Diagnostic Solutions business\"}"
+}

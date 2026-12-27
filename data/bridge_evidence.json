@@ -1,0 +1,12 @@
+[
+ {"old":"0000032604-22-000035","new":"0000032604-23-000037","start":"2021-10-01","end":"2022-06-30","as_of":"2023-08-02","unit":"USDm","disposed":4357,"method":"direct","note":"https://www.sec.gov/Archives/edgar/data/32604/000003260423000037/emr-20230630.htm#note5"},
+ {"old":"0001489393-24-000046","new":"0001489393-25-000056","start":"2024-01-01","end":"2024-09-30","as_of":"2025-10-31","unit":"USDm","disposed":6489,"method":"eliminations","before":4232,"after":2962,
+ "inter_before":[3093,532,156,14,369,68],"inter_after":[2192,532,156,14,0,68],
+ "customers_before":[5686,7864,7911,2795,6120,429],"customers_after":[6587,7864,7911,2795,0,429],"exit_index":4,
+ "source":"https://www.sec.gov/Archives/edgar/data/1489393/000148939324000046/lyb-20240930.htm",
+ "note":"https://www.sec.gov/Archives/edgar/data/1489393/000148939325000056/lyb-20250930.htm"},
+ {"old":"0001051470-24-000216","new":"0001051470-25-000194","start":"2024-01-01","end":"2024-09-30","as_of":"2025-11-06","unit":"USDm","disposed":1580,"method":"rental","before":3196,"after":[1068,1064,1066],"services_before":143,"services_after":143,"explicit_note":true,
+ "source":"https://www.sec.gov/Archives/edgar/data/1051470/000105147024000216/cci-20240930.htm",
+ "note":"https://www.sec.gov/Archives/edgar/data/1051470/000105147025000194/cci-20250930.htm",
+ "support":"https://investor.crowncastle.com/static-files/cdfd67a3-da19-435a-8cb6-ef711019d34f#page=10"}
+]

@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:52:21Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "bd19138e6703a09cd69c5b7fe5d6d3d9116aa02693b2d40286326414310f9d38",
+  "raw_text": "```json\n{\n  \"id\": \"R03\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": -607.0,\n  \"period_label\": \"2022\",\n  \"quote\": \"BioPharma Solutions Net sales 0 469 607\",\n  \"driver\": \"BPS divestiture reclassified to discontinued operations, removing $607M net sales\"\n}\n```"
+}

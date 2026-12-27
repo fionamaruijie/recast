@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:54:49Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "ace7ac6caaf3c6dba8a60f680044840f55a32f44194b18002464a57a1b35ef46",
+  "raw_text": "```json\n{\n  \"id\": \"S08\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 1800.0,\n  \"period_label\": \"2023\",\n  \"quote\": \"the Patient Monitoring division generated approximately $1.8 billion of net sales in 2023\",\n  \"driver\": \"Divestiture of Patient Monitoring division reclassified to discontinued operations\"\n}\n```"
+}

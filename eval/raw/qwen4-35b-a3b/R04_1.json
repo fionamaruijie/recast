@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:52:27Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "ca84c8d33d77b40ff5662e10d5a54fa6628ae9ae384611e7c60ee9b82132c0c2",
+  "raw_text": "```json\n{\n  \"id\": \"R04\",\n  \"verdict\": \"NOT_STATED\",\n  \"amount_usd_m\": null,\n  \"period_label\": null,\n  \"quote\": null,\n  \"driver\": \"Excerpt discusses discontinued operations reclassification, not FY2022 total revenue change.\"\n}\n```"
+}

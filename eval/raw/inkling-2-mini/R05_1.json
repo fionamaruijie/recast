@@ -1,0 +1,7 @@
+{
+  "model_id": "inkling-2-mini:latest",
+  "ran_at": "2026-12-26T02:05:34Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "7d8e1c04f99511a10d98a3bbcda486cf6be2e35217daa7b6747091c62b75dd60",
+  "raw_text": "{\"id\":\"R05\",\"verdict\":\"SUPPORTED\",\"amount_usd_m\":5056.0,\"period_label\":\"2022\",\"quote\":\"Total Discontinued Operations Net sales 4,513 4,922 5,056\",\"driver\":\"Prior-period reclassification of discontinued operations net sales\"}"
+}

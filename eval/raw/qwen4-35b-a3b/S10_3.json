@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:55:06Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "536cdeabb7a3ce2c8a2f1bf5b4e9fe58c4edd5b6891444149167fc8d32af430d",
+  "raw_text": "```json\n{\n  \"id\": \"S10\",\n  \"verdict\": \"NOT_STATED\",\n  \"amount_usd_m\": null,\n  \"period_label\": null,\n  \"quote\": null,\n  \"driver\": \"Excerpt discusses 2025/2026 periods, not FY2023 revenue change\"\n}\n```"
+}

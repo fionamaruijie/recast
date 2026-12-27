@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:54:46Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "013ff1f25b7a1b0530e27422970e78198b6d8e26558b1e0b86cf9bf2721cacc5",
+  "raw_text": "```json\n{\n  \"id\": \"S07\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 1150.0,\n  \"period_label\": \"2024\",\n  \"quote\": \"Discontinued operations revenues 920 1,150 780\",\n  \"driver\": \"Orion Rail Leasing spin-off removed from continuing operations revenues\"\n}\n```"
+}

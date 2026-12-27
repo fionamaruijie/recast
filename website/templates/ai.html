@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% set ai = site.ai %}
+{% block title %}What code can check in an AI answer | Recast{% endblock %}
+{% block description %}Rules that check an AI answer about an SEC filing, a blind test of those rules, and what they still let through.{% endblock %}
+{% block content %}
+<div class="wrap page-head">
+  <h1>What code can check in an AI answer about a filing</h1>
+  <p class="prose">A company re-reports a year. A model reads the note and says why. Before anybody spends time on that answer, code can check the quote, the year and the amount. It can flag contradictions. A reviewer still has to decide whether the evidence supports the explanation.</p>
+</div>
+
+<section class="wrap part">
+  <h2>One question, answered six ways</h2>
+  <p class="prose">The first answer is right. Each of the others has one thing wrong, and the rules stop four of them. The last one, with a made-up reason, goes through.</p>
+  {{ p.answers(ai.example) }}
+</section>
+
+<section class="wrap part" id="test">
+  <h2>Current checks for financial evidence</h2>
+  <p class="prose">The original test used simulated answers the rules had never seen. We then studied the mistakes and revised the rules. The replay measures improvement on those same examples. Performance on new cases remains unknown.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Original test and development replay">
+    <table class="plain"><thead><tr><th scope="col">Answers blocked</th><th scope="col">Original blind test</th><th scope="col">Development replay</th></tr></thead>
+    <tbody>{% for label,old,new in [('Wrong figures',ai.fresh,ai.current[0]),('Wrong explanations',ai.gates[0].judgment,ai.current[1]),('Correct answers blocked by mistake',ai.right_stopped,ai.current[2])] %}
+    <tr><th scope="row">{{ label }}</th><td>{{ old }}</td><td>{{ new }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+  <p class="source">Wrong explanations in the replay · {{ ai.requests }} returned for more evidence · {{ ai.review_hints|length }} sent to a reviewer with specific questions. Neither action counts as a block.</p>
+  <details><summary>What the updated rules check</summary>
+    <p class="prose"><b>Period.</b> Match annual and interim columns, calendar years, ownership dates and multi-year totals.</p>
+    <p class="prose"><b>Amount.</b> Compare gross and net sales, returns, internal sales and franchise fees. Distinguish an approximate share from a disclosed dollar amount.</p>
+    <p class="prose"><b>Business and timing.</b> Look for the wrong business, explicit exclusions, double counting and changes that only take effect later. Indirect wording and claims spread across sentences can still slip through.</p>
+  </details>
+  {% if ai.review_hints %}
+  <h2 id="review-hints">What a reviewer should check</h2>
+  <p class="prose">These simulated answers went to human review. Each note identifies evidence to check before accepting the explanation. These referrals do not count as blocks or requests for resubmission.</p>
+  {% for h in ai.review_hints %}
+  <details class="prose">
+    <summary><strong>{{ h.case }} · {{ h.title }}</strong></summary>
+    <p><strong>Claim</strong> · {{ h.driver }}</p>
+    <p><strong>Quoted figure</strong> · “{{ h.quote }}”</p>
+    <p><strong>Filing context</strong> · “{{ h.evidence }}”</p>
+    <p><strong>Human review</strong> · {{ h.task }}</p>
+  </details>
+  {% endfor %}
+  {% endif %}
+  <h2 id="original-test">Original test · {{ ai.studied }} on the questions it was built with, {{ ai.fresh }} on new ones</h2>
+  <p class="prose">That is how many wrong figures the rules stopped. Each dot below is one answer. Good rules would put every orange ring on the left and every blue dot on the right.</p>
+  <div class="gate" data-gate>
+    <div class="tabs" role="group" aria-label="Choose a round">{% for g in ai.gates %}<button type="button" data-tab="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ g.name }}</button>{% endfor %}</div>
+    {% for g in ai.gates %}
+    <div data-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+      <p class="say">{{ g.note }}</p>
+      <div class="gate-body">
+        {% for title, note, dots in [("Stopped", g.numbers ~ " wrong figures, " ~ g.judgment ~ " wrong judgments, " ~ g.right_stopped ~ " right answers", g.stopped), ("Sent on to a person", g.right_kept ~ " right answers, and the wrong ones that were missed", g.passed)] %}
+        <div class="gate-side">
+          <h3>{{ title }} <span translate="no">{{ dots | length }}</span></h3>
+          <p>{{ note }}</p>
+          <div class="dots">{% for d in dots %}<button type="button"{% if d.good %} class="good"{% endif %} aria-pressed="false" aria-label="{{ 'Right' if d.good else 'Wrong' }} answer: {{ d.kind }}" data-say='{{ {"kind": d.kind, "quote": d.quote, "why": d.why, "rule": d.rule} | tojson }}'></button>{% endfor %}</div>
+        </div>
+        {% endfor %}
+      </div>
+      <div class="gate-card" aria-live="polite"></div>
+    </div>
+    {% endfor %}
+  </div>
+  <p class="source"><span class="keys"><span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle class="fill-a" cx="8" cy="8" r="7"/></svg>right answer</span><span><svg class="i" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="#ba4f08" stroke-width="2"/></svg>wrong answer</span></span></p>
+</section>
+
+<section class="wrap part cols2">
+  <div>
+    <h2>Wrong answers that got through</h2>
+    <ul class="leaks">{% for g in ai.missed[:6] %}<li><q>{{ g.quote }}</q><span>{{ g.why }}</span></li>{% endfor %}</ul>
+  </div>
+  <div>
+    <h2>Right answers stopped by mistake</h2>
+    {% if ai.wrongly %}<ul class="leaks">{% for g in ai.wrongly[:6] %}<li><q>{{ g.quote }}</q><span>{{ g.rule }}</span></li>{% endfor %}</ul>{% else %}<p>None in this round.</p>{% endif %}
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>Three versions on the same new questions</h2>
+  {% set first, third = ai.versions[0], ai.versions[2] %}
+  <p class="prose">Two rewrites took the wrong figures stopped from {{ first[1].split()[0] }} to {{ third[1] }}. Right answers stopped by mistake only went from {{ first[3].split()[0] }} to {{ third[3] }}. Each version had looked finished on the questions it was built with.</p>
+  {{ p.grid(["", "Wrong figures stopped", "Wrong judgments stopped", "Right answers stopped by mistake"], ai.versions) }}
+  <p class="source">So this cannot run alone. In front of a reviewer it is still useful: the quote, the year and the amount arrive already checked, and what is left is reading the note.</p>
+</section>
+
+<section class="wrap part cols2">
+  <div class="text">
+    <h2>How the test was run</h2>
+    <p>The first version stopped {{ ai.designed.first }} wrong figures. Those errors had been written along with the rules, so the score meant nothing. On errors written to break it, it stopped {{ ai.round2.first }}. The second version met answers from a session that had not seen it, and could only read a sentence with a single amount. The third gives each amount in a sentence its own line item and its own year.</p>
+    {% if ai.stands %}<p>For the new questions, the rules, the brief and the plan were committed first, then the questions, then the result. The rules changed once more while the questions were being written, before anybody had opened them, and the <a href="./round4_registration.json">registration</a> says why.</p>{% else %}<p>The rules have changed since the new questions were run, so that result no longer describes them.</p>{% endif %}
+  </div>
+  <div class="text">
+    <h2>What this does not show</h2>
+    <p>The questions and their labels were written by AI, with invented companies. {% if site.signoff.blind and ai.blind_labels %}The author judged all {{ ai.blind_labels.total }} before seeing the labels and agreed with {{ ai.blind_labels.agreed }}.{% else %}No person has checked the labels yet.{% endif %} The commits show the order of work. They cannot show that the rules were run only once.</p>
+    <p>None of the rules looks at the reason. Of the planted answers with correct figures and a made-up reason, they stopped {{ ai.designed.reasons }}.</p>
+    <p><a class="go" href="./round4_brief.txt">The brief the other session was given</a></p>
+  </div>
+</section>
+
+<section class="wrap part">
+  <h2>How two small models did on {{ ai.archived.questions }} questions</h2>
+  <p class="prose">Both run on a local machine. {{ ai.archived.real }} questions use real notes and {{ ai.archived.invented }} are invented, {{ ai.archived.repeats }} runs each. The answer key was committed before the first run. AI drafted it, and {% if site.signoff.labels and ai.labels %}the author, answering first, agreed with {{ ai.labels.agreed }} of {{ ai.labels.total }}{% else %}the author has not checked it yet{% endif %}.</p>
+  {{ p.grid(["Model", "Right answers", "Empty responses", "Wrong claims that got past the rules", "Correct claims stopped by mistake"], ai.models) }}
+  <p class="source">{{ ai.archived.right }} of {{ ai.archived.runs }} answers were right: {{ ai.archived.claims }} correct claims and {{ ai.archived.refusals }} correct refusals. The rules only act on claims. One model returned nothing in {{ ai.archived.empty }} of its {{ ai.archived.per_model }} runs, and those stay in the count.</p>
+</section>
+
+<section class="wrap part">
+  <h2>The earlier rounds in full</h2>
+  <details><summary>Round 1: errors written along with the rules</summary>
+    <p>The last column is a check that only looks for the quote and the amount.</p>
+    {{ p.grid(["Error", "Stopped", "Simple check"], ai.designed.rows) }}
+  </details>
+  <details><summary>Round 2: errors written to break the first version</summary>
+    <ul class="leaks">{% for g in ai.round2.rows %}<li><q>{{ g.quote }}</q><span>{{ g.why }}</span></li>{% endfor %}</ul>
+  </details>
+</section>
+{% endblock %}

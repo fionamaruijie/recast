@@ -1,0 +1,21 @@
+{% set e = site.early %}
+<section class="wrap part" id="early">
+  <h2>What if the revenue tag changes?</h2>
+  <p class="prose">The original check flagged {{ e.baseline }} of {{ e.total }} large discrepancies. Checking replacement tags raised the count to {{ e.caught }} ({{ e.recall }}), leaving {{ e.misses }} undetected. This is a historical replay on the same sample that suggested the change.</p>
+  <div class="scroll" tabindex="0" role="region" aria-label="Results by first warning">
+    <table class="plain"><thead><tr><th scope="col">First warning</th><th scope="col">Confirmed</th><th scope="col">No match</th><th scope="col">Unknown</th></tr></thead>
+    <tbody>{% for key,label in [('BASE','Quarters do not add up'),('TAG','Different revenue tag, quarters do not add up')] %}
+    {% set n=e.counts[key] %}<tr><th scope="row">{{ label }}</th><td>{{ n.hit }}</td><td>{{ n.other }}</td><td>{{ n.unknown }}</td></tr>{% endfor %}</tbody></table>
+  </div>
+  <p class="source">Each alert counts once. A match requires a growth gap of at least one percentage point tied to the following annual filing in this snapshot. Unknown means the outcome could not be verified. The annual release decision stays unchanged.</p>
+  <details open><summary>Matches from the replacement tag check</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Evidence for additional matches"><table class="plain">
+      <thead><tr><th scope="col">Ticker</th><th scope="col">Alert date</th><th scope="col">Affected year ended</th><th scope="col" class="words">Evidence in millions of dollars</th></tr></thead>
+      <tbody>{% for r in e.examples %}<tr><th scope="row">{{ r.ticker }}</th><td>{{ r.filed }}</td><td>{{ r.affected }}</td><td class="words">{{ r.reason }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+  <details><summary>How the replacement tag check works</summary>
+    <p class="prose">Where the annual revenue tag is absent, verify a replacement against costs and profit for each quarter and the nine months. This restored {{ e.recovered }} checks. The gap must exceed both $2 million and 0.05% of nine-month revenue. Missing evidence stays open.</p>
+  </details>
+  <p class="source">{% if e.alerts %}<a href="./early_alerts.csv" download>Download all {{ e.alerts|length }} alerts</a>{% endif %}　{% if e.gaps %}<a href="./early_gaps.csv" download>Download coverage gaps</a>{% endif %}</p>
+</section>

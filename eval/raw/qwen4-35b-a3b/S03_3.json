@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:54:18Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "ae3c6b15ada8ffc8015ce9a9f6dc6f98a0b83d4240baf6ed0e884e1897f9cdb9",
+  "raw_text": "```json\n{\n  \"id\": \"S03\",\n  \"verdict\": \"NOT_STATED\",\n  \"amount_usd_m\": null,\n  \"period_label\": null,\n  \"quote\": null,\n  \"driver\": \"No explanation for revenue decline provided in excerpt\"\n}\n```"
+}

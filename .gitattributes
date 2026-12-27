@@ -1,0 +1,9 @@
+*.sql linguist-language=SQL linguist-detectable
+engine/**/*.py linguist-language=Python linguist-detectable
+tests/**/*.py linguist-language=Python linguist-detectable
+eval/**/*.py linguist-language=Python linguist-detectable
+dist/** linguist-generated
+site/static/** -linguist-detectable
+
+website/public/** linguist-generated
+data/site.json linguist-generated

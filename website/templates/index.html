@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% set c = site.counts %}
+{% set o = site.opening %}
+{% set w = site.watch %}
+{% block content %}
+<section class="open wrap" data-open>
+  <div class="open-say">
+    <p class="kicker">Revenue quality &nbsp; / &nbsp; SEC filings</p>
+    <h1>BD revenue grew <button type="button" class="pick ink-a" data-pick="filing" aria-pressed="false" translate="no">{{ o.filing | replace("+", "") }}</button> in fiscal 2024. Mixing filings gives <button type="button" class="pick" data-pick="latest" aria-pressed="true" translate="no">{{ p.mixed(o.latest) }}</button></h1>
+    <p class="prose">BD’s 2026 report excludes a spun-off business from 2024 revenue. Its last reported figure for 2023 still includes it. Both figures match the filings. Compare them and growth turns into a decline.</p>
+    {% if site.byline %}<p class="by">By <b>{{ site.byline.name }}</b>. {{ site.byline.line }}{% for text, url in site.byline.links %} {{ p.out(url, text) }}{% endfor %}</p>{% endif %}
+    <p class="acts"><a class="btn" href="#window">Trace the numbers</a><a class="go" href="#judge">Try a case</a></p>
+  </div>
+  <figure class="stage" translate="no" aria-label="Two Becton Dickinson income statements, with the numbers behind each growth rate circled">
+    {{ p.sheet(o.later, "later", "Becton, Dickinson and Company", "Years ended September 30", {3: ("b", "latest")}) }}
+    {{ p.sheet(o.earlier, "earlier", "Becton, Dickinson and Company", "Years ended September 30", {2: ("a", "filing"), 3: ("a", "latest filing")}) }}
+    <div class="calc" aria-live="polite">
+      <p data-calc="latest"><span class="ink-b" data-slot="top">{{ o.now }}</span> ÷ <span class="ink-a" data-slot="low">{{ o.prior }}</span> − 1 = {{ p.mixed(o.latest) }}<small>One number from each report</small></p>
+      <p data-calc="filing" hidden><span class="ink-a" data-slot="top">{{ o.was }}</span> ÷ <span class="ink-a" data-slot="low">{{ o.prior }}</span> − 1 = <b class="ink-a">{{ o.filing }}</b><small>Both numbers from one report</small></p>
+    </div>
+  </figure>
+</section>
+
+<section class="wrap overview" aria-labelledby="scope">
+  <h2 id="scope">How often does this happen?</h2>
+  <p>Of {{ c.issuers }} companies studied, {{ c.checked }} had comparable data for this test. At least <strong>{{ c.big_issuers }} of {{ c.checked }}</strong> had a growth rate off by a percentage point or more. In {{ c.flips }} of the {{ c.big }} cases, the direction reversed.</p>
+  <div class="study-links">
+    <a href="#early"><span>Quarterly warning ↗</span><strong>{{ site.early.caught }} of {{ c.big }}</strong>large gaps flagged early in a historical replay</a>
+    <a href="./method.html#rule"><span>Annual review ↗</span><strong>{{ c.any_pairs }} of {{ c.pairs }}</strong>growth rates held after checking for rounding</a>
+    <a href="./ai.html#test"><span>AI review ↗</span><strong>{{ site.ai.current[1] }}</strong>wrong explanations blocked on a repeat test</a>
+  </div>
+</section>
+<section class="wrap part" id="window">
+  <h2>A report prints three years, then the oldest one drops out</h2>
+  <p class="prose">Move the frame through seven BD reports. A year that leaves the frame keeps the last figure it was given.</p>
+  <div class="win" data-window='{{ site.window.steps | tojson }}' translate="no">
+    <div class="win-head"><span></span>{% for y in site.window.years %}<b>{{ y }}</b>{% endfor %}</div>
+    <div class="win-row win-print"><span>This report prints</span>{% for y in site.window.years %}<i></i>{% endfor %}
+      <div class="win-track"><div class="win-frame"><em></em></div><input type="range" min="0" max="{{ site.window.steps | length - 1 }}" step="1" value="0" aria-label="Which BD annual report to look at"></div>
+    </div>
+    <div class="win-row win-held"><span>Last figure on file</span>{% for y in site.window.years %}<i></i>{% endfor %}</div>
+    <div class="win-row win-rate"><span>Growth from those figures</span>{% for y in site.window.years %}<i></i>{% endfor %}</div>
+  </div>
+  <div class="foot-row"><p class="say" aria-live="polite">{{ site.window.steps[0].say }}</p><span class="acts"><button type="button" class="btn ghost" data-back disabled>Back</button><button type="button" class="btn" data-next>Next report</button></span></div>
+  <p class="source">Revenue in $ millions, fiscal years ended September 30. BD annual reports, SEC EDGAR.</p>
+</section>
+
+<section class="wrap part" id="found">
+  <h2>How the errors were found</h2>
+  <div class="field" data-field data-held='{{ site.field.held | tojson }}' data-more='{{ site.field.more | tojson }}' data-n="{{ c.filings | replace(',', '') }} {{ c.unproven | replace(',', '') }} {{ c.pairs | replace(',', '') }}">
+    <ol class="steps7">
+      {% for n, what, say in [
+        (c.filings, "annual reports", "Every annual report that " ~ c.issuers ~ " large companies filed from June 2020 to December 2026."),
+        (c.proven, "prove their revenue", "Costs plus profit has to equal revenue. In " ~ c.unproven ~ " reports the tagged lines do not get there, and those are set aside."),
+        (c.pairs, "growth rates", "Each pair of years printed in one report gives a growth rate to compare with."),
+        (c.held, "with a changed year", "A newer report changed one year and no longer prints the year before it."),
+        (c.big, "off by a point or more", "Placed by the size of the error. Half of them are off by more than " ~ c.median_gap ~ " points."),
+        (site.method.missed_companies | length, "more companies", "The proof step costs something. A looser test finds " ~ (site.method.missed_companies | length) ~ " companies it left out."),
+        (site.read.amounts, "figures read back", "Three figures sit behind every error. Each one was found again on the SEC page, in the right row, column, unit and sign.")] %}
+      <li><button type="button" data-step="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}"><b translate="no">{{ n }}</b><span>{{ what }}</span></button><p>{{ say }}</p></li>
+      {% endfor %}
+    </ol>
+    <div class="field-stage"><canvas aria-hidden="true"></canvas><div class="field-axis" aria-hidden="true" hidden translate="no"><span data-t="tray">{{ c.under }} under a point</span>{% for t in site.field.axis %}<span data-t="{{ t }}">{{ t }}{% if loop.last %} points off{% endif %}</span>{% endfor %}</div><p class="tip" hidden></p></div>
+    <div class="foot-row"><p class="say" aria-live="polite"></p><span class="acts"><button type="button" class="btn" data-next>Next step</button></span></div>
+  </div>
+  <p class="source">SEC company facts, {{ c.issuers }} companies. The proof, the query and what they miss are in <a href="./method.html">Method</a>.</p>
+</section>
+
+<section class="wrap part" id="fifty">
+  <h2>{{ c.big }} growth rates that no annual report prints</h2>
+  <p class="prose">Each line runs from the rate in a report to the rate the latest figures give. {{ c.flips }} of them cross zero. Pick one to see the two reports.</p>
+  {{ p.fifty(site) }}
+  <p class="source">The error sits in the same place every time: the oldest year of the newer report, divided by the year that just dropped out. <a href="./review_queue.csv" download>Download the {{ c.held }} rates the rule stopped</a></p>
+</section>
+
+{% if w.rows %}
+<section class="wrap part" id="next">
+  <h2>Four companies to watch in early 2027</h2>
+  <p class="prose">A spin-off can leave a business in early quarterly figures but outside the nine-month total. In the original check, all {{ w.warned }} warnings with a verifiable outcome preceded a large gap. The median lead was {{ w.days }} days. The four companies below were still awaiting annual reports at the study cutoff.</p>
+  {{ p.warning(w) }}
+  <p class="source">These four have already cut 2025 in their quarterly reports. Their annual reports are due by {{ w.due }}. If both 2025 and {{ w.year }} are revised, the comparison with the preceding year should break. The warning is not complete. The original check missed {{ w.missed }} of the {{ w.errors }} errors.</p>
+</section>
+{% endif %}
+
+{% if not site.demo %}
+{% include "early.html" %}
+{% endif %}
+<section class="wrap part" id="judge">
+  <h2>Would you publish this number?</h2>
+  <p class="prose">Six real growth rates, each one divided from the latest figures on file. The only thing you cannot see yet is which report each figure came from.</p>
+  {{ p.judge(site.desk) }}
+</section>
+
+<section class="wrap part" id="ai">
+  <h2>What code can check in an AI answer, and what it cannot</h2>
+  <p class="prose">An AI model read BD's note and said why 2024 revenue changed. Three of its claims can be checked against the note by code. The fourth, the reason, needs somebody who has read it.</p>
+  {{ p.answers(site.ai.example) }}
+  <p class="source">On previously unseen questions, the original rules stopped {{ site.ai.fresh }} wrong figures and mistakenly blocked {{ site.ai.right_stopped }} correct answers. After tuning, the rules stopped {{ site.ai.current[0] }} wrong figures and {{ site.ai.current[1] }} wrong explanations in a replay. A request for evidence counts separately. <a href="./ai.html">The test, and what got through</a></p>
+</section>
+
+<section class="wrap part about" id="about">
+  <h2>How this was made</h2>
+  <div class="about-cols">
+    <div class="prose">
+      <p>SQL finds the errors and Python sets every number on these pages from a filed figure. Nothing on the site is calculated in the browser.</p>
+      <p>AI tools wrote most of the code and the first drafts. That is why each amount is read back from the SEC page by row and column, why the two cases that do not tie stay open, and why nothing here counts as reviewed until the author signs it.</p>
+      <p>The steps are in <a href="./method.html">Method</a>, and the evidence is in <a href="./cases/index.html">ten worked cases</a>.</p>
+    </div>
+    <div>
+      {% for day in site.corrections %}
+      <h3>Corrected on {{ day.on }}</h3>
+      <ul class="log">{% for text in day.texts %}<li>{{ text }}</li>{% endfor %}</ul>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

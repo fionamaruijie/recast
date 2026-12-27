@@ -1,0 +1,7 @@
+{
+  "model_id": "inkling-2-mini:latest",
+  "ran_at": "2026-12-26T02:11:37Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "c4d977c85dbf438157a5173c45e0a8209fda8771e7392fef9dff10464282dc96",
+  "raw_text": "{\"id\":\"R10\",\"verdict\":\"SUPPORTED\",\"amount_usd_m\":638.0,\"period_label\":\"2021\",\"quote\":\"Net sales 469 607 638\",\"driver\":\"BPS business reclassified to discontinued operations\"}"
+}

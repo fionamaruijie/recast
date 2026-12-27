@@ -1,0 +1,7 @@
+{
+  "model_id": "qwen4:35b-a3b",
+  "ran_at": "2026-12-26T01:52:12Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "0948c2aa4da7e85113ed553f7cd951ebe3000fea72e5ea5e99124b9d18d46ac6",
+  "raw_text": "```json\n{\n  \"id\": \"R02\",\n  \"verdict\": \"SUPPORTED\",\n  \"amount_usd_m\": 3296.0,\n  \"period_label\": \"2025\",\n  \"quote\": \"Revenues 1,039 3,296 3,358\",\n  \"driver\": \"Spin-off of Biosciences and Diagnostic Solutions reclassified as discontinued operations\"\n}\n```"
+}

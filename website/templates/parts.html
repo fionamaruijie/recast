@@ -1,0 +1,249 @@
+{# Shared pieces. Blue is the older version of a company, orange the re-reported one. A number in both inks mixes the two. #}
+
+{% macro icon(name) %}<svg class="i" aria-hidden="true"><use href="#i-{{ name }}"/></svg>{% endmacro %}
+
+{% macro out(url, text, cls="") %}<a class="out {{ cls }}" href="{{ url }}" rel="noopener noreferrer" target="_blank">{{ text }}{{ icon("out") }}</a>{% endmacro %}
+
+{% macro mixed(text, older="a", newer="b") %}<span class="mixed{% if older != "a" %} from-{{ older }}{% endif %}{% if newer != "b" %} to-{{ newer }}{% endif %}" data-t="{{ text }}" translate="no">{{ text }}</span><span class="sr"> (mixes two versions of the company)</span>{% endmacro %}
+
+{# A figure with a pen circle around it. The circle belongs to the figure, so printing, zooming or translating the page cannot part them. #}
+{% macro ring(text, ink, name="", on=true) %}<span class="ring ring-{{ ink }}{% if not on %} off{% endif %}"{% if name %} data-ring="{{ name }}"{% endif %}>{{ text }}<svg viewBox="0 0 64 28" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="{{ 'M42 3C16-3-4 5 0 16C3 29 16 31 40 28C58 28 68 20 64 10C60-3 46-3 18 4' if ink == 'b' else 'M42 1C16-3-4 5 0 16C3 29 16 31 40 30C58 28 68 20 64 10C60-3 46-5 18 4' }}"/></svg></span>{% endmacro %}
+
+{# An excerpt of an income statement, laid out as the report prints it. `rings` circles revenue figures by column. #}
+{% macro sheet(s, place, company, period, rings) %}
+<table class="doc {{ place }}">
+  <caption><b>{{ company }}</b>Consolidated Statements of Income, $ millions</caption>
+  <colgroup><col class="l">{% for y in s.years %}<col class="y">{% endfor %}</colgroup>
+  <thead><tr><th scope="col">{{ period }}</th>{% for y in s.years %}<th scope="col">{{ y }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for r in s.rows %}{% set top = loop.first %}<tr><th scope="row">{{ r.label }}</th>{% for v in r.cells %}<td>{% if top and loop.index in rings %}{{ ring(v, rings[loop.index][0], rings[loop.index][1], "latest" in rings[loop.index][1]) }}{% else %}{{ v }}{% endif %}</td>{% endfor %}</tr>{% endfor %}
+  </tbody>
+  <tfoot><tr><td colspan="{{ s.years | length + 1 }}">{{ out(s.url, "Form " ~ s.form) }} filed {{ s.accepted or s.filed }}</td></tr></tfoot>
+</table>
+{% endmacro %}
+
+{# Revenue in two reports, the same year in the same column. The circled figures are the two a growth rate divides. #}
+{% macro reports(r) %}
+<div class="two" translate="no">
+  <table>
+    <thead><tr><th scope="col">Revenue, $ millions</th>{% for c in r.columns %}<th scope="col"><small>{{ c[:3] }}</small> {{ c[4:] }}</th>{% endfor %}</tr></thead>
+    <tbody>
+      {% for row in r.rows %}
+      <tr><th scope="row">{{ out(row.url, row.form ~ " filed " ~ row.filed) }}</th>{% for cell in row.cells %}{% if cell %}<td class="has">{% if cell.ink %}{{ ring(cell.val, cell.ink) }}{% else %}{{ cell.val }}{% endif %}</td>{% else %}<td></td>{% endif %}{% endfor %}</tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endmacro %}
+
+{% macro fifty(site) %}
+{% set big = site.exceptions | selectattr("big") | list %}
+{% set c = site.counts %}
+<div class="fifty" data-fifty>
+  <div class="chips" role="group" aria-label="Which errors to show">
+    {% for key, label, n in [
+      ("all", "All", big | length),
+      ("flip", "Growth and decline swap", big | selectattr("flip") | list | length),
+      ("other", "No business left", big | selectattr("lead_code", "equalto", "other_change") | list | length),
+      ("finance", "Banks and insurers", big | selectattr("group", "equalto", "finance") | list | length),
+      ("health", "Health care", big | selectattr("group", "equalto", "health") | list | length)] %}
+    <button type="button" data-show="{{ key }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ label }} <span translate="no">{{ n }}</span></button>
+    {% endfor %}
+  </div>
+  <div class="plot">
+    <svg class="plot-axis" aria-hidden="true">{% for t in site.axis %}<line x1="46" x2="100%" y1="{{ t.y }}" y2="{{ t.y }}"{% if t.label == "0%" %} class="zero"{% endif %}/><text x="38" y="{{ t.y }}" dy=".32em">{{ t.label }}</text>{% endfor %}</svg>
+    <ul>
+      {% for e in big %}
+      <li data-group="{{ e.group }}"{% if e.flip %} data-flip{% endif %}{% if e.lead_code == "other_change" %} data-other{% endif %}><button type="button" aria-pressed="{{ 'true' if loop.first else 'false' }}" aria-label="{{ e.name }}, year ended {{ e.year }}. {{ e.filing }} in the report, {{ e.latest }} from the latest figures.">
+        <svg aria-hidden="true"><line x1="50%" x2="50%" y1="{{ e.y_filing }}" y2="{{ e.y_latest }}"/><circle class="fill-a" cx="50%" cy="{{ e.y_filing }}" r="4.2"/><svg x="50%" y="{{ e.y_latest }}" overflow="visible"><g class="dot"><path class="fill-a" d="M0-5.4A5.4 5.4 0 0 0 0 5.4Z"/><path class="fill-b" d="M0-5.4A5.4 5.4 0 0 1 0 5.4Z"/></g></svg></svg>
+      </button></li>
+      {% endfor %}
+    </ul>
+  </div>
+  <div class="cards">
+    {% for e in big %}
+    <article class="card"{% if not loop.first %} hidden{% endif %}>
+      <div class="card-say">
+        <h3>{{ e.name }}</h3>
+        <p class="card-year">Year ended {{ e.year }}</p>
+        <p class="card-rates" translate="no"><span><b class="ink-a">{{ e.filing }}</b><small>in the report</small></span><span>{{ mixed(e.latest) }}<small>from the latest figures</small></span></p>
+      </div>
+      <div class="card-src">
+        {{ reports(e.reports) }}
+        <p>{{ e.lead }} {{ e.feed_text }}{% if e.other %} {{ e.other }}{% endif %}</p>
+        <p class="links-row"><a class="go" href="./companies.html#{{ e.ticker }}">Every {{ e.name }} report</a>{% if e.case %}<a class="go" href="./cases/{{ e.case }}.html">Worked case</a>{% endif %}</p>
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+  <details class="more"><summary>The {{ big | length }} as a table</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="All {{ big | length }} errors"><table class="plain wide" translate="no">
+      <thead><tr><th scope="col">Company</th><th scope="col">Year ended</th><th scope="col">In the report</th><th scope="col">From latest figures</th><th scope="col">Points off</th><th scope="col">Reports</th></tr></thead>
+      <tbody>{% for e in big %}<tr><th scope="row">{{ e.name }}</th><td>{{ e.year }}</td><td>{{ e.filing }}</td><td>{{ e.latest }}</td><td>{{ e.gap }}</td><td>{{ out(e.paired_url, "older") }} {{ out(e.last_url, "newer") }}</td></tr>{% endfor %}</tbody>
+    </table></div>
+  </details>
+</div>
+{% endmacro %}
+
+{% macro bars(b, total, nine, off_by, filed) %}
+<div class="bars" translate="no">
+  <p>Three quarters as first printed <b>{{ total }}</b></p>
+  <svg aria-hidden="true">{% for q in b.blocks %}<rect class="block {{ q.ink }}" x="{{ q.x }}" width="{{ q.w }}" height="100%"/><text x="{{ q.mid }}" y="50%" dy=".35em">{{ q.val }}</text>{% endfor %}</svg>
+  <p>Nine months, printed {{ filed }} <b>{{ nine }}</b></p>
+  <svg aria-hidden="true"><rect class="nine" width="{{ b.nine }}" height="100%"/><text x="{{ b.nine_mid }}" y="50%" dy=".35em">{{ nine }}</text><rect class="over" x="{{ b.nine }}" width="{{ b.over }}" height="100%"/></svg>
+  <p class="bars-gap"><b>{{ off_by }}</b> too much</p>
+</div>
+{% endmacro %}
+
+{% macro warning(w) %}
+<div class="warn" data-switch>
+  <div class="tabs" role="group" aria-label="Choose a company">
+    {% for r in w.rows %}<button type="button" data-tab="{{ loop.index0 }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ r.name }}</button>{% endfor %}
+    {% if w.bd %}<button type="button" data-tab="bd" aria-pressed="false">BD, before its last report</button>{% endif %}
+  </div>
+  {% for r in w.rows %}
+  <div class="warn-panel" data-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+    {{ bars(r.bars, r.total, r.nine, r.off_by, r.filed) }}
+    <div class="warn-say">
+      <p>{{ r.why }}.</p>
+      <p>Nine months of 2025: <span translate="no">{{ r.was }}</span> when first printed, <span translate="no">{{ r.now }}</span> a year later. That is a cut of {{ r.cut | replace("−", "") }}.</p>
+      <p class="links-row">{{ out(r.page, "Income statement") }}{{ out(r.note, "The note") }}</p>
+    </div>
+  </div>
+  {% endfor %}
+  {% if w.bd %}
+  <div class="warn-panel" data-panel="bd" hidden>
+    {{ bars(w.bd.bars, w.bd.total, w.bd.nine, w.bd.off_by, w.bd.filed) }}
+    <div class="warn-say">
+      <p>Spun off Biosciences and Diagnostic Solutions on February 9, 2026.</p>
+      <p>The quarters stopped adding up in the report filed {{ w.bd.filed }}. The annual report that broke fiscal 2024 came on {{ w.bd.report }}.</p>
+      <p class="links-row"><a class="go" href="./cases/bdx.html">Worked case</a></p>
+    </div>
+  </div>
+  {% endif %}
+  <div class="record-row">
+    <ul class="record" aria-label="Every warning since 2021">{% for r in w.record %}<li class="{{ r.result }}" data-tip="{{ r.name }}, nine months to {{ r.end }}|{{ 'The annual report filed ' ~ r.report ~ ' broke a growth rate.' if r.result == 'right' else 'Annual report not out yet.' if r.result == 'open' else 'The annual report could not prove its revenue line.' }}"><span class="sr">{{ r.name }}, {{ r.end }}: {{ r.result }}</span></li>{% endfor %}</ul>
+    <p class="keys"><span><i class="right"></i>{{ w.right }} followed by an error</span>{% if w.record | selectattr("result", "equalto", "unproven") | list %}<span><i class="unproven"></i>{{ w.record | selectattr("result", "equalto", "unproven") | list | length }} could not be checked</span>{% endif %}<span><i class="open"></i>{{ w.rows | length }} waiting for the annual report</span></p>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro judge(cards) %}
+<div class="judge" data-judge>
+  <ol class="ticks">{% for q in cards %}<li><button type="button" data-go="{{ loop.index0 }}" aria-label="Number {{ loop.index }} of {{ cards | length }}">{{ loop.index }}</button></li>{% endfor %}<li class="tally" aria-live="polite"></li></ol>
+  <div class="judge-cards">
+    {% for q in cards %}
+    <article class="q" data-answer="{{ q.answer }}"{% if not loop.first %} hidden{% endif %}>
+      <div class="q-ask">
+        <h3>{{ q.name }} revenue, year ended {{ q.year }}</h3>
+        <p class="q-num" data-t="{{ q.rate }}" translate="no">{{ q.rate }}</p>
+        <p class="q-sum" translate="no"><span data-side="b">{{ q.current }}</span> ÷ <span data-side="a">{{ q.prior }}</span> − 1</p>
+        <p class="acts"><button type="button" class="btn" data-pick="publish">Publish it</button><button type="button" class="btn" data-pick="hold">Hold it</button></p>
+      </div>
+      <div class="q-end" inert>
+        <p class="q-call"><b>{{ "Hold." if q.answer == "hold" else "Publish." }}</b> {{ q.why }}</p>
+        {{ reports(q.reports) }}
+        <p class="links-row"><button type="button" class="btn" data-next>Next number</button><a class="go" href="./method.html#rule">The query that decides</a>{% if q.case %}<a class="go" href="./cases/{{ q.case }}.html">Worked case</a>{% endif %}</p>
+      </div>
+    </article>
+    {% endfor %}
+    <article class="q done told" hidden>
+      <div class="q-ask">
+        <h3>Your calls</h3>
+        <p class="q-num" translate="no"><span data-score>0</span> <small>of {{ cards | length }}</small></p>
+      </div>
+      <div class="q-end">
+        <p class="q-call">The query gets all {{ cards | length }}. It does not look at the growth rate at all. It asks whether a newer report changed this year and no longer prints the year before.</p>
+        <p class="links-row"><a class="btn" href="./method.html#rule">Read the query</a><button type="button" class="btn ghost" data-again>Start over</button></p>
+      </div>
+    </article>
+  </div>
+</div>
+{% endmacro %}
+
+{% macro answers(ex) %}
+<div class="ans" data-answers>
+  <div class="tabs" role="group" aria-label="Choose an answer to check">
+    {% for a in ex.answers %}<button type="button" data-tab="{{ loop.index0 }}" data-hit="{{ a.cell }}" aria-pressed="{{ 'true' if loop.first else 'false' }}">{{ a.label }}</button>{% endfor %}
+  </div>
+  <div class="ans-body">
+    <div class="ans-panels" aria-live="polite">
+      {% for a in ex.answers %}
+      <div class="ans-panel" data-panel="{{ loop.index0 }}"{% if not loop.first %} hidden{% endif %}>
+        <blockquote>BD's re-reported fiscal <span translate="no">{{ a.year }}</span> revenue is <b{% if a.changed == "amount_usd_m" %} class="bad"{% endif %} data-claim translate="no">{{ a.amount }}</b> lower because <b{% if a.changed == "driver" %} class="bad"{% endif %}>{{ a.reason }}</b>. <span class="ans-cite{% if a.changed == 'quote' %} bad{% endif %}" translate="no">“{{ a.quote }}”</span></blockquote>
+        <ol class="lights">
+          {% for text in ["The quote is in the note", "The number is revenue, for that year", "The amount equals the change"] %}
+          {% set state = a.lights[loop.index0] %}
+          <li class="{{ state }}"><span class="lamp">{% if state == "pass" %}{{ icon("yes") }}{% elif state == "fail" %}{{ icon("no") }}{% endif %}</span>{{ text }}{% if state == "later" %}<span class="sr"> (not reached)</span>{% elif state == "fail" %}<span class="sr"> (failed)</span>{% endif %}</li>
+          {% endfor %}
+          <li class="person"><span class="lamp">{{ icon("person") }}</span>The reason is true</li>
+        </ol>
+        <p class="ans-end"><b>{{ a.verdict }}.</b> {{ a.why }}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <figure class="ans-source" translate="no">
+      <table class="doc">
+        <caption><b>Becton, Dickinson and Company</b>The business that left, $ millions</caption>
+        <colgroup><col class="l">{% for y in ex.years %}<col class="y">{% endfor %}</colgroup>
+        <thead><tr><th scope="col">Years ended September 30</th>{% for y in ex.years %}<th scope="col">{{ y }}</th>{% endfor %}</tr></thead>
+        <tbody>{% for r in ex.rows %}{% set at = loop.index0 %}<tr>{% for v in r %}{% if loop.first %}<th scope="row">{{ v }}</th>{% else %}{% set cell = at ~ "-" ~ loop.index0 %}<td>{{ ring(v, "a", cell, cell == ex.answers[0].cell) }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+        <tfoot><tr><td colspan="{{ ex.years | length + 1 }}">{{ out(ex.url, "Divestitures note") }}</td></tr></tfoot>
+      </table>
+    </figure>
+  </div>
+</div>
+{% endmacro %}
+
+{# Every annual report of one company, a row per report. Reading down a column shows what later reports did to a year. #}
+{% macro stairs(s, caption) %}
+<div data-traced translate="no">
+<div class="scroll" role="region" aria-label="{{ caption }}" tabindex="0">
+<table class="stairs" data-trace>
+  <caption class="sr">{{ caption }}</caption>
+  <thead><tr><th scope="col">Report filed</th>{% for y in s.years %}<th scope="col"><small>{{ y.label[:3] }}</small> {{ y.label[4:] }}</th>{% endfor %}</tr></thead>
+  <tbody>
+    {% for f in s.filings %}
+    <tr{% if not f.ink %} class="empty"{% endif %}>
+      <th scope="row"{% if f.accepted %} title="Accepted by EDGAR {{ f.accepted }}"{% endif %}><a href="{{ f.url }}">{{ f.filed }}</a>{% if f.form != "10-K" %} {{ f.form }}{% endif %}</th>
+      {% if f.ink %}
+      {% for c in f.cells %}<td{% if c %} class="on ink-{{ f.ink }}{% if c.changed %} changed{% endif %}"{% endif %}>{{ c.val if c }}</td>{% endfor %}
+      {% else %}
+      <td class="note" colspan="{{ s.years | length }}">Revenue line not proven, left out</td>
+      {% endif %}
+    </tr>
+    {% endfor %}
+  </tbody>
+  <tbody class="kept">
+    <tr class="latest">
+      <th scope="row">Last figure on file</th>
+      {% for c in s.latest %}<td class="on ink-{{ c.ink }}" data-src="{{ c.row }}">{{ c.val }}</td>{% endfor %}
+    </tr>
+    <tr class="rates">
+      <th scope="row">Growth from those</th>
+      {% for g in s.growth %}{% set at = loop.index0 %}<td{% if g %} data-src="{{ g.rows | join(' ') }}" data-state="{{ g.state }}"{% endif %}>{% if g %}{% if g.state != "ok" and s.latest[at - 1].ink != s.latest[at].ink %}{{ mixed(g.latest, s.latest[at - 1].ink, s.latest[at].ink) }}{% else %}{{ g.latest }}{% endif %}{% endif %}</td>{% endfor %}
+    </tr>
+    <tr class="rates quiet">
+      <th scope="row">Growth in one report</th>
+      {% for g in s.growth %}<td{% if g %} data-src="{{ g.pair }}" data-state="ok"{% endif %}>{{ g.filing if g }}</td>{% endfor %}
+    </tr>
+  </tbody>
+</table>
+</div>
+<p class="trace" aria-live="polite">Pick a figure in the last three rows to see where it comes from.</p>
+</div>
+{% endmacro %}
+
+{% macro tie(rows) %}
+<table class="tie" translate="no">
+  <caption class="sr">Tie-out in $ millions</caption>
+  <tbody>{% for r in rows %}<tr{% if r.kind %} class="{{ r.kind }}"{% endif %}><th scope="row">{{ r.label }}</th><td>{{ r.value }}</td></tr>{% endfor %}</tbody>
+</table>
+{% endmacro %}
+
+{% macro grid(columns, rows, cls="") %}
+<div class="scroll" tabindex="0" role="region" aria-label="{{ columns[0] or 'Table' }}"><table class="plain {{ cls }}" translate="no">
+  <thead><tr>{% for c in columns %}<th scope="col"{% if c | length < 14 %} class="n"{% endif %}>{{ c }}</th>{% endfor %}</tr></thead>
+  <tbody>{% for r in rows %}<tr>{% for v in r %}{% if loop.first %}<th scope="row">{{ v }}</th>{% else %}<td{% if v | length < 14 %} class="n"{% endif %}>{{ v }}</td>{% endif %}{% endfor %}</tr>{% endfor %}</tbody>
+</table></div>
+{% endmacro %}

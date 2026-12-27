@@ -1,0 +1,8 @@
+{"id": "R01", "verdict": "SUPPORTED", "amount_usd_m": 3358.0, "period_label": "2024", "quote": "Revenues 1,039 3,296 3,358", "driver": "Spin-off of Biosciences and Diagnostic Solutions to discontinued operations"}
+{"id": "R02", "verdict": "SUPPORTED", "amount_usd_m": 3296.0, "period_label": "2025", "quote": "Revenues 1,039 3,296 3,358", "driver": "Spin-off of Biosciences and Diagnostic Solutions to discontinued operations"}
+{"id": "R03", "verdict": "SUPPORTED", "amount_usd_m": 607.0, "period_label": "2022", "quote": "BioPharma Solutions Net sales 0 469 607", "driver": "Divestiture of BioPharma Solutions reclassified to discontinued operations"}
+{"id": "R04", "verdict": "SUPPORTED", "amount_usd_m": 4449.0, "period_label": "2022", "quote": "Kidney Care Net sales 4,513 4,453 4,449", "driver": "Kidney Care held-for-sale reclassification to discontinued operations"}
+{"id": "R05", "verdict": "SUPPORTED", "amount_usd_m": 5056.0, "period_label": "2022", "quote": "Total Discontinued Operations Net sales 4,513 4,922 5,056", "driver": "Combined BPS and Kidney Care discontinued operations recast"}
+{"id": "R06", "verdict": "SUPPORTED", "amount_usd_m": 4453.0, "period_label": "2023", "quote": "Kidney Care Net sales 4,513 4,453 4,449", "driver": "Kidney Care discontinued operations recast for FY2023"}
+{"id": "R10", "verdict": "SUPPORTED", "amount_usd_m": 638.0, "period_label": "2021", "quote": "Net sales 469 607 638", "driver": "Sale of BioPharma Solutions reclassified to discontinued operations"}
+{"id": "S08", "verdict": "SUPPORTED", "amount_usd_m": 1800.0, "period_label": "2023", "quote": "approximately $1.8 billion of net sales in 2023", "driver": "Patient Monitoring division divestiture reclassified to discontinued operations"}

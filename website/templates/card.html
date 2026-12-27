@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+{% import "parts.html" as p %}
+{% set o = site.opening %}
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Recast link card</title>
+  <link rel="stylesheet" href="{{ root }}/static/style.css">
+</head>
+<body class="share">
+  <main>
+    <h1>BD revenue grew <span class="ink-a">{{ o.filing | replace("+", "") }}</span> in fiscal 2024. Mixing filings gives {{ p.mixed(o.latest) }}.</h1>
+    {{ p.reports(site.opening.reports) }}
+    <p class="share-foot">At least {{ site.counts.big_issuers }} of {{ site.counts.checked }} large U.S. companies have a year like this. Recast, a study of SEC filings.</p>
+  </main>
+  <script src="{{ root }}/static/app.js"></script>
+</body>
+</html>

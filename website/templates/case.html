@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+{% import "parts.html" as p %}
+{% block title %}{{ case.title }} | Recast{% endblock %}
+{% block description %}{{ case.summary }}{% endblock %}
+{% block content %}
+<article class="case">
+  <div class="wrap page-head">
+    <p class="crumb"><a href="./index.html">All cases</a></p>
+    <h1>{{ case.title }}</h1>
+    <p class="prose">{{ case.summary }}</p>
+    {% if case.rates %}
+    <dl class="rates-row" translate="no">
+      <div><dt>In one report</dt><dd class="ink-a">{{ case.rates.filing }}</dd></div>
+      <div><dt>From the latest figures</dt><dd>{{ p.mixed(case.rates.latest) }}</dd></div>
+      {% if case.like_for_like %}<div><dt>Same business in both years, calculated</dt><dd>{{ case.like_for_like.exact }}</dd></div>{% endif %}
+    </dl>
+    {% endif %}
+  </div>
+
+  {% if case.staircase %}
+  <section class="wrap"><h2>Every annual report since mid-2020, $ millions</h2>{{ p.stairs(case.staircase, case.title ~ ", revenue by report") }}
+    {% if case.moment %}<p class="source moment">EDGAR accepted the newer report on {{ case.moment.at }}. Until that minute, the latest tagged figure for the year ended {{ case.year }} was <span translate="no">{{ case.moment.old }}</span>. After it, <span translate="no">{{ case.moment.new }}</span>.</p>{% endif %}</section>
+  {% endif %}
+
+  <section class="wrap cols2">
+    <div>
+      <h2>What the {{ "data file" if "company facts" in case.quote.where else "report" }} says</h2>
+      <figure class="quote" translate="no">
+        {% if case.quote.say %}<blockquote>{{ case.quote.say }}</blockquote>{% endif %}
+        {% if case.quote.rows %}{{ p.grid(case.quote.columns, case.quote.rows) }}{% endif %}
+        <figcaption>{{ p.out(case.quote.url, case.quote.where) }}</figcaption>
+      </figure>
+    </div>
+    <div>
+      {% if case.tie %}
+      <h2>{{ case.heading }}</h2>
+      {{ p.tie(case.tie) }}
+      {% else %}
+      <h2>What the database holds</h2>
+      {{ p.grid(case.table.columns, case.table.rows) }}
+      {% endif %}
+    </div>
+  </section>
+
+  {% if case.bridge %}
+  <section class="wrap">
+    <h2>{{ case.bridge.title }}</h2>
+    {{ p.grid(case.bridge.columns, case.bridge.rows, "sum-last") }}
+    {% if case.bridge.note %}<p class="source">{{ case.bridge.note }}</p>{% endif %}
+  </section>
+  {% endif %}
+
+  {% if case.paths %}
+  <section class="wrap">
+    <h2>GE revenue in 2023, with 2021 at 100</h2>
+    <ul class="paths" translate="no">{% for x in case.paths %}<li><span>{{ x.label }}</span><svg aria-hidden="true"><rect width="{{ x.width }}" height="100%"/><line x1="{{ x.base }}" x2="{{ x.base }}" y1="-6" y2="32"/></svg><span><b>{{ x.index }}</b> {{ x.change }}</span></li>{% endfor %}</ul>
+    <p class="source">The first two multiply growth rates that reports print. The third divides a 2023 without GE HealthCare and GE Vernova by a 2021 that has both. The dashed line is 2021.</p>
+  </section>
+  {% endif %}
+
+  {% if case.like_for_like %}
+  {% set l = case.like_for_like %}
+  <section class="wrap cols2">
+    <div class="text">
+      <h2>Growth for the business BD kept: {{ l.rate }}</h2>
+      <p>Take the same two product lines out of fiscal 2023, using the segment table in the 2025 report, which was filed before the spin-off. Both years then describe the same business.</p>
+      <p class="formula" translate="no">{{ l.formula }} = {{ l.exact }}</p>
+    </div>
+    <div>
+      <h2>Tested on the two years BD re-reported</h2>
+      {{ p.grid(["$ millions", "First total", "Two lines", "Result", "BD's new total"], l.checks) }}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="wrap cols2">
+    <div class="text"><h2>{{ "What is still open" if case.status == "open" else "What to watch for" }}</h2><p>{{ case.open }}</p></div>
+    <div>
+      <h2>The pages to check</h2>
+      <ul class="links">{% for l in case.links %}<li>{{ p.out(l.url, l.text) }}</li>{% endfor %}</ul>
+    </div>
+  </section>
+
+  {% if case.notes %}
+  <section class="wrap">
+    <h2>Reviewer's notes</h2>
+    <dl class="notes">{% for n in case.notes %}<div><dt>{{ n.question }}</dt><dd>{{ n.answer }}</dd></div>{% endfor %}</dl>
+  </section>
+  {% endif %}
+
+  <section class="wrap">
+    {% if site.get("portfolio") %}
+    <h2 id="review">Human review</h2>
+    <details>
+      <summary>Try the review checklist</summary>
+      <p class="source">Practice only. These checks reset on reload and do not sign the case.</p>
+      {% for step in ["Open the source filings and check the reporting periods.", "Match the line item, units and sign to the source table.", "Reconcile the change or document the remaining difference."] %}
+      <p><label><input type="checkbox"> {{ step }}</label></p>
+      {% endfor %}
+    </details>
+    {% endif %}
+    <p class="signed">{% if case.outdated %}Signed once, but the data behind this case has changed since. It needs another review.{% elif case.signed_on %}Reviewed and signed by {{ case.signed_by }} on {{ case.signed_on }}{% if case.status == "open" %}, as still open{% endif %}. All {{ case.read_back }} figures were typed in from the SEC pages before the recorded ones were shown.{% else %}Not reviewed by the author yet. The {{ case.read_back }} figures behind it match the SEC pages by row, column, unit and sign.{% endif %}</p>
+    <p class="onward">Next: <a class="go" href="./{{ following.id }}.html">{{ following.title }}</a></p>
+  </section>
+</article>
+{% endblock %}

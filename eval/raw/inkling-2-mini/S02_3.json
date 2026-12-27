@@ -1,0 +1,7 @@
+{
+  "model_id": "inkling-2-mini:latest",
+  "ran_at": "2026-12-26T02:17:09Z",
+  "prompt_sha256": "82dab0122e79f45ddcaa592a23c8e0a004babbaecaafa747bd89c507c39b6b7d",
+  "item_sha256": "1db651970432c311c4cc409db7c4beb018e546b13e0c25c4affae61f33d0a693",
+  "raw_text": "{\"id\":\"S02\",\"verdict\":\"SU"
+}
